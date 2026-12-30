@@ -1,0 +1,10 @@
+/.work/
+/target/
+/dist/
+/output/
+/.playwright-cli/
+.DS_Store
+*.log
+
+__pycache__/
+*.pyc

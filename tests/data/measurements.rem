@@ -1,0 +1,29 @@
+REM <olex2.extras>
+REM <to_calculate equivs="x,y,z;-x,-y,-z"
+REM  <objects
+REM    <centroid name="A" atoms="CO-0">
+REM    <centroid name="B" atoms="N21-0">
+REM    <centroid name="C" atoms="N11-0">
+REM    <centroid name="D" atoms="N21-1">
+REM    <line name="L1" atoms="CO-0,N21-0">
+REM    <plane name="P1" atoms="C13-0,C14-0,C15-0,C16-0" normal="0,0,1">
+REM    <plane name="P2" atoms="C23-0,C24-0,C25-0,C26-0" normal="0,0,1">
+REM  >
+REM  <vars
+REM    <var name="D1" value="distance site.A site.B">
+REM    <var name="D2" value="distance site.C site.D">
+REM    <var name="A1" value="angle site.B site.A site.C">
+REM    <var name="A2" value="angle plane.P1 plane.P2">
+REM    <var name="A3" value="angle plane.P1.n plane.P2.n">
+REM    <var name="A4" value="angle plane.P1 line.L1">
+REM    <var name="A5" value="angle plane.P1.n line.L1">
+REM    <var name="S1" value="shift plane.P1 plane.P2.c">
+REM    <var name="S2" value="shift plane.P1.c plane.P2">
+REM    <var name="S3" value="shift plane.P1 site.A">
+REM    <var name="D3" value="distance plane.P1 plane.P2.c">
+REM    <var name="D4" value="distance plane.P1.c plane.P2">
+REM    <var name="D5" value="distance plane.P1 site.A">
+REM  >
+REM >
+REM </olex2.extras>
+

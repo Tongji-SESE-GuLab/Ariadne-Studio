@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#263639">
+<title>Ariadne Studio</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<div id="app">
+  <nav id="rail" aria-label="工作区">
+    <button id="brand-icon" data-do="about" title="关于 Ariadne Studio"><img src="/mark.svg" alt="Ariadne Studio" width="42" height="42"></button>
+    <div id="modes"></div>
+    <div id="utilities"></div>
+  </nav>
+  <header id="top">
+    <button class="brand" data-do="about" aria-label="关于 Ariadne Studio">Ariadne <em>Studio</em></button>
+    <div class="bar"></div>
+    <button id="file" data-do="projects" aria-label="切换项目"></button>
+    <div class="bar hide-s"></div>
+    <div id="undoredo"></div>
+    <div class="stretch"></div>
+    <div id="topactions"></div>
+  </header>
+  <main id="desk">
+    <div id="viewport">
+      <div id="tabbar"><div id="tabs" role="tablist" aria-label="视图"></div><div id="workspace-tools"></div></div>
+      <div id="stage">
+        <div id="canvas-wrap" tabindex="0" aria-label="三维模型，拖动旋转，滚轮缩放，单击位点进行选择"></div>
+        <div id="legend-title"></div>
+        <div id="viewbar"></div>
+        <div id="tools" aria-label="三维操作"></div>
+        <div id="view-zoom"></div>
+        <button type="button" id="guide-toggle" aria-label="指令速查" aria-controls="guide" aria-expanded="false"></button>
+        <div id="scale"></div>
+        <div id="elements"></div>
+        <div id="action-chip" hidden></div>
+        <div id="preview" hidden></div>
+        <div id="hover" hidden></div>
+        <div id="plot" hidden></div>
+        <div id="inset" hidden></div>
+        <div id="curtain"><img src="mark.svg" alt="" width="54" height="54"><span>正在载入晶体</span></div>
+      </div>
+      <section id="output" hidden aria-label="分析结果"></section>
+      <div id="console">
+        <div id="suggestions" hidden></div>
+        <form id="line">
+          <button type="button" id="prompt" data-do="console" aria-label="命令历史"></button>
+          <input id="command" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入中文、简写或 SHELX 指令，按 / 搜索" aria-label="输入命令">
+          <button type="button" id="explain" title="查当前步骤的指令说明 (F1)" aria-label="查当前指令的说明" aria-keyshortcuts="F1" aria-controls="guide">F1</button>
+          <button type="submit" id="enter" aria-label="执行命令"></button>
+          <div class="bar"></div>
+          <button type="button" id="last" data-do="console"></button>
+        </form>
+      </div>
+    </div>
+    <div id="splitter" role="separator" aria-label="调整侧栏宽度" aria-orientation="vertical"></div>
+    <aside id="inspector" aria-label="检查器">
+      <div id="panel-head"></div>
+      <div id="panel-content"></div>
+      <div id="panel-foot"></div>
+    </aside>
+  </main>
+  <footer id="status"></footer>
+</div>
+<aside id="guide" hidden aria-label="指令速查" role="dialog" aria-modal="false"></aside>
+<div id="popover" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="dialog">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button class="iconbtn" data-do="close" aria-label="关闭" title="关闭">×</button></div>
+  <div id="dialog-body"></div>
+  <div id="dialog-foot"></div>
+</dialog>
+<div id="drop" hidden><img src="/mark.svg" width="54" height="54" alt=""><strong>松开以载入文件</strong><span>可将模型与 HKL、FCF 或 FAB 一起拖入</span></div>
+<input type="file" id="files" multiple hidden>
+<script type="module" src="/app.js"></script>
+</body></html>

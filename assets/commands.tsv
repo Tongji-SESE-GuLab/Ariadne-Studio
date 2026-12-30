@@ -1,0 +1,558 @@
+# category	commands	usage	help	syntax	description	alternate	keywords	topics
+精修	dfix	DFIX 1.50 0.02 C12 C13	限制键长	DFIX d [σ] A B [C D …]	d 是目标距离，σ 是标准差，单位均为 Å。每两个原子构成一对。	C12-C13=1.50±0.02	键距 距离 键长约束 拉键 length distance bond 限制距离 固定键长 设置键长 约束键长 限制键距 键长限制 修改键长 拉近	固定键长 限制键长 键长
+精修	dang	DANG 2.40 0.04 C13 C15	限制跨角的 1,3 距离	DANG d [σ] A C	输入跨过中心原子的两个端点。目标距离和标准差用 Å，默认标准差为 0.04 Å。		夹角 键角
+精修	sadi	SADI 0.02 C13 C14 C15 C16	使多条键等长	SADI [σ] A B C D …	依次列出两个或更多原子对。σ 控制距离允许的偏差，单位为 Å。	C13-C14=C15-C16	等长 相等 距离 键长 相似 相同键长 让键长相等 限制键长相等 键长相同
+精修	eadp	EADP C11 C12	共享原子位移参数	EADP A B [C …]	第一位点提供位移参数，其余位点共用该组参数。可用于无序模型。	让 C11 和 C12 共用 ADP	热参数 Uij Ueq 约束 相同 椭球 共享ADP 共用ADP ADP相等 热参数相同 共用热参数	共享ADP 共用ADP
+精修	exyz	EXYZ C11 C12	共享分数坐标	EXYZ A B [C …]	其余位点移动至第一个位点，并建立坐标相等约束。	让 C11 和 C12 共用坐标	位置 重叠 共位 无序 共享坐标 共用坐标 坐标相同 相同坐标	共享坐标 共用坐标
+精修	delu	DELU 0.01 C12 C13	刚性键限制	DELU [s₁ s₂] [原子…]	约束两原子沿键方向的均方位移差。s₁ 和 s₂ 分别控制 1,2 和 1,3 对，单位为 Å²。		刚体 ADP 热参数
+精修	rigu	RIGU 0.004 C12 C13	增强刚性键限制	RIGU [s₁ s₂] [原子…]	在随键旋转的坐标系中限制沿键和交叉位移分量。输入标准差的单位为 Å²。		刚体 ADP 热参数 椭球
+精修	simu	SIMU 0.04 0.08 1.7 C12 C13	相邻原子的 ADP 相似	SIMU [s sₜ dₘₐₓ] [原子…]	s 与 sₜ 为一般位点和末端位点的标准差 (Å²)，最大距离用 Å。	给 C12 和 C13 施加 SIMU	位移参数 相似 振动 椭球
+精修	isor	ISOR 0.1 C11	使位移张量接近各向同性	ISOR [s sₜ] [原子…]	限制各向异性偏离球形的程度，标准差越小，限制越强。原子仍保留六个 Uij 分量。	对 C11 施加 ISOR	热椭球 球形 ADP NPD 非正定
+精修	flat	FLAT 0.03 C13 C14 C15 C16	共平面限制	FLAT [σ] A B C D …	选取至少四个位点。σ 为垂直于拟合平面的位移标准差，单位为 Å。	C13、C14、C15、C16 共面	平面 平整 芳环 苯环共面 同一平面 限制平面
+精修	afix	AFIX 43 C14 H14	指定几何约束	AFIX 类型 [键长] 位点…	43 给已有的芳香氢建立骑乘约束，先列母原子再列氢。AFIX 0 解除选区中的约束。		骑乘 加氢 苯环 刚性组
+精修	hfix	HFIX 43 C14	按几何类型生成氢指令	HFIX 类型 母原子…	给母原子写入指定的 SHELXL 氢生成指令。要在当前模型中直接补氢，可用 hadd。		补氢 加氢 骑乘
+精修	twin	TWIN -1 0 0 0 -1 0 0 0 -1	定义孪晶变换	TWIN m₁₁ … m₃₃ [畴数]	按行输入作用于米勒指数的 3 × 3 矩阵。示例为反演孪晶，配合 BASF 使用。		反演 twin law 孪生
+精修	basf	BASF 0.20	设置附加畴分数	BASF f₂ [f₃ …]	原畴分数等于 1 减去其他各畴的分数之和。		孪晶 比例
+结构	fix	fix xyz CO	固定选定位点的参数	fix xyz / x / y / z / U / occu [原子…]	可分别固定坐标、位移参数和占位。省略名称时作用于当前选区。	固定 Co 的坐标	锁定 冻结 热参数 ADP 固定坐标 固定位移 固定占位 固定原子 固定热参数 固定ADP 锁定坐标	固定 固定坐标 固定位移 固定热参数
+结构	free	free U CO	释放已固定的原子参数	free xyz / x / y / z / U / occu [原子…]	重新允许相应参数参加精修。SHELX 的 FREE A B 表示删除指定连接。	释放 Co 的热参数	解除 解锁 自由 ADP 释放坐标 释放ADP 取消固定 解锁坐标	取消固定 解锁
+结构	occu occupancy	occu 0.6 C11	设置并固定占位	occu 占位率 [原子…]	输入 0 到 1 的物理占位率。简写还可用百分比。互补占位可用 fvar。	C11.occ=60%	占有率 占位率 occupancy sof 修改占位 设置占位 部分占位	占位率 占位
+结构	anis aniso	anis nonh	改为各向异性位移	anis [原子…]	从当前等效位移生成各向异性张量。nonh 表示所有非氢位点，自动样式会显示热椭球。	非氢原子各向异性	热参数 ADP Uij 椭球 各向异性精修 各向异性化 各向异性热参数	各向异性
+结构	isot iso	isot C11	改为各向同性位移	isot [原子…]	以笛卡尔位移张量迹的三分之一作为 Uiso。	C11 改为各向同性	球形 Uiso 热参数 去椭球	各向同性
+结构	setval	setval U11 0.025 C11	逐项修改坐标或 Uij	setval 参数 数值 原子…	支持 x、y、z、Ueq 和六个 Uij 分量。修改 Ueq 会同比缩放原张量。	C11.U11=0.025	热椭球 位移参数	Uij U11 U22 U33 U23 U13 U12
+结构	adpinfo msdsview	adpinfo CO	查看原子位移参数	adpinfo [原子…]	列出 Ueq、Beq、主轴振幅、概率半轴及非正定状态。视图右上方 ADP 可筛选和导出。	查看 CO 的热参数	椭球 热振动 各向异性 主轴 Uij NPD 查看热椭球 看热参数 查看ADP 查看位移参数 原子位移参数	ADP Ueq Beq 位移参数 热参数
+结构	info atominfo	info CO	查看位点详情	info [原子…]	列出坐标、占位、位移张量、特殊位置多重度、PART 与 AFIX。		原子 信息
+结构	hadd addh	hadd	按局部几何补氢	hadd [类型] [母原子…] [-map]	有衍射数据时结合差值密度筛选氢取向。-geometry 只使用几何，water 用于水氧。	补氢	加氢 氢原子 骑乘 hydrogen 自动加氢 加氢原子 加水氢 补氢原子	加氢 补氢 氢
+结构	split	split 0.4 C11	沿最长热椭球主轴拆分	split [间距] 原子 [-r=eadp]	间距用 Å。生成两个 PART 并关联互补占位，可配合 EADP、SIMU 或 ISOR。	拆分 C11	无序 分裂 disorder 无序拆分 拆分无序 分裂原子	分裂 拆分
+结构	fvar	fvar 0.6 C11 C12	关联互补占位	fvar 初值 A B	使用一个自由变量关联两个位点。示例对应 0.6 与 0.4。fvar set 2 0.6 可重设第 2 个变量。	C11 和 C12 占位互补初值60%	无序 自由变量 occupancy 占位互补 总占位为1	互补占位
+结构	bondorder	bondorder ar C13 C14	设置化学键级	bondorder [1 / 2 / 3 / ar / auto A B]	给两个成键原子指定单、双、三或芳香键。auto 恢复自动判断。无参数时查看已指定的键级。		键级 双键 三键 芳香键 多重键
+结构	addbond bond+ bind	BIND CO N21	添加连接	BIND A B [C D …]	强制绘制给定位点对。BIND 1 2 允许两个 PART 之间按距离成键。		成键 连接 手动
+结构	delbond bond-	FREE CO N21	删除指定连接	FREE A B [C D …]	从键连表排除原子对，两个位点仍保留。	断开 CO 和 N21	断键 移除 连接 free
+结构	kill delete del delatom	kill sel	删除选中位点	kill 原子…	移除位点及引用它的限制，撤销可恢复。		移除 删除原子 删原子 去掉原子
+结构	clean	clean	清理差值峰	clean	移除 Q 峰。若只需隐藏，请用 q off。	清理 Q 峰	Q峰 差峰 清空
+计算	refine	refine 12	运行结构精修	refine [引擎] [次数上限]	默认调用 Ariadne Pro，数字为每轮权重的求值上限。Rust 和 SHELXL 使用迭代上限。输入 0 只评估当前模型。点 GoF 看收敛过程，点 Rint、Rσ 和差值峰谷展开检查。	精修 12 轮	优化 R1 wR2 least squares 开始精修 运行精修 最小二乘精修	精修
+视图	style	style auto 50	显示热椭球与球棍	style 样式 [概率 %]	auto 对有 Uij 的非氢原子绘制椭球。球棍用 ball，切角图用 ortep。	显示 50% 热椭球	ADP 位移参数 画图 颜色 显示热椭球 画热椭球 打开热椭球 椭球显示 画椭球	热椭球 椭球 显示热椭球 热运动 椭球图 画热椭球
+视图	telp	telp 50	设置椭球概率	telp 概率	在 1–99.99 之间输入概率百分数。各向同性位点以相应的概率球显示。		ADP 热椭球 ellipsoid
+视图	ortep	ortep 50	切角热椭球图	ortep [概率]	在指定概率的椭球上绘制主截面和切角，便于查看位移方向。		热参数 椭球 ORTEP
+视图	ball	ball	切换球棍模型	ball	用球表示原子、圆柱表示键。style auto 恢复自动热椭球显示。		球棒 球棍 ball stick
+视图	sticks	sticks	切换棍状模型	sticks	隐藏原子球，用连续的键显示分子骨架。键半径可用 brad 调整。		棍状 圆柱
+视图	lines wire	wire	切换线框模型	wire	用细线显示结构。大范围堆积时可以同时关闭标签。		线框 大结构
+视图	spacefill sfil	spacefill	切换空间填充模型	spacefill	按原子半径显示空间占据，便于检查相邻分子的接触。		范德华 空间填充 CPK
+视图	color colour editmaterial	color C #acacac	指定元素或位点颜色	color 元素或位点 #RRGGBB	颜色值使用六位十六进制。示例把碳设置为中性灰。		配色 碳 灰色 改颜色 修改颜色 改色 碳颜色 颜色设置 元素颜色 灰色	元素颜色 颜色 配色 碳颜色
+视图	labels label	labels u	标注原子或热参数	labels [模式]	nonh 标注非氢位点，u 标注 Ueq，occu 标注占位，selection 仅标注选区，off 关闭。	标注 Ueq	标签 名称 显示 ADP	原子标签 标签
+视图	axes basis	axes on	显示晶轴	axes on / off	显示晶胞 a、b、c 方向。省略参数切换状态。		坐标轴 方向
+视图	bonds	bonds on	显示化学键	bonds on / off	显示或隐藏所有键。用 BIND 或 FREE 修改个别原子间的连接。		连线 成键
+视图	poly polyhedra	poly on	显示配位多面体	poly on / off	以配位原子为顶点显示多面体。用 calcvol 单独计算配位体积。		配位环境 金属 多面体
+视图	hlinks	hlinks on	显示氢键	hlinks on / off	切换氢键虚线。hbond 可列举供体、受体与相应角度。		虚线 氢键
+视图	pers perspective	pers on	开启透视投影	pers on / off	透视模式下近处物体较大。pers off 恢复正交投影。		正交 透视
+视图	stereo	stereo on	开启立体投影	stereo on / off	生成两幅具有视差的图像。导出立体图可用 picts。		双目 立体图
+视图	show	show all	显示隐藏位点	show all / 位点…	恢复全部手动隐藏的位点或指定原子。氢和残余峰还可分别用 h on 和 q on 显示。		取消隐藏 全部显示
+视图	hide	hide $H	隐藏指定位点	hide 位点…	按原子名、元素或选区隐藏。示例隐藏氢原子，show all 恢复显示。		隐藏氢 可见性
+视图	isolate maskview	isolate CO N11 N12 N21 N22	隔离选区	isolate 位点…	仅查看给出的位点。先点选局部结构可用 isolate sel，查看完毕用 show all。		隔离 局部 只显示
+视图	adpaxes	adpaxes selected	显示热椭球主轴	adpaxes selected / all / off	仅显示选中位点、全部显示或关闭。颜色按振幅从大到小对应右侧 ADP 栏。	显示主轴	热参数 方向 热椭球主轴 ADP主轴	主轴 椭球主轴
+视图	adprings	adprings on	切换椭球主截面线	adprings on / off	在热椭球表面画出三个主截面，便于分辨主轴取向。		ADP 椭圆线 热运动
+视图	finish	finish satin	切换材质	finish satin / matte / gloss / flat	分别对应缎面、哑光、高光和纯色。		颜色 表面
+视图	bondcolor	bondcolor split	按元素分色或指定统一键色	bondcolor split / #RRGGBB	split 会让两个半键各自采用相邻原子的颜色。		配色 颜色
+视图	pack	pack 0 1 -c	晶胞堆积并补齐片段	pack 下限 上限 [-c]	界限以分数坐标给出，也可以分别给 a、b、c 各自的下限和上限。-c 补齐完整片段。		扩胞 对称 单胞 生长 完整晶胞 堆积图 晶体堆积 扩展晶胞 堆积结构	晶胞堆积 扩胞
+选择	sel select	sel $N,O	按名称或元素选择原子	sel 选择表达式	支持名称、编号、通配符和范围。$N,O 选氮和氧，nonh 选非氢原子，npd 筛出非正定位点。用 Shift + 单击可增减选区。	选择所有氮原子和所有氧原子	选取 筛选 原子	选择 选取 选中
+密度	map calcfourier	map diff 0.22	计算差值电子密度	map 类型 [网格步长]	步长单位为 Å。diff 为 Fo − Fc，2fo-fc 为 2Fo − Fc，另可输入 fo、fc 或 patterson。	计算差值图	傅里叶 差峰 残余 密度图 差值电子云 差值图 差值密度 残余电子密度 傅立叶	差值图 差值密度 电子密度
+精修	ls l.s.	L.S. 6	设置最小二乘迭代轮数	L.S. n [负特征值数 …]	将全矩阵最小二乘的循环次数写入 SHELX。要开始精修请使用 refine。		迭代 循环 轮数 最小二乘
+精修	cgls	CGLS 10	设置共轭梯度最小二乘循环	CGLS n	指定 SHELXL 共轭梯度最小二乘迭代次数，适合大参数量模型。		迭代 循环 大结构
+精修	eqiv	EQIV $1 -x,-y,-z	定义等价位点的对称操作	EQIV $编号 操作	可用 A_$1 引用变换后的 A。示例使用反演操作，须属于当前空间群。
+精修	defs	DEFS 0.02 0.04 0.01 0.1	设置限制的默认标准差	DEFS s₁ s₂ u₁ u₂ [dmax]	指定几何与位移限制使用的缺省标准差。各限制行上给出的数值优先。		SHELXL 默认值 标准差
+精修	disp	DISP Co 0.35 0.97	指定元素反常散射修正	DISP 元素 f′ f″ [μ]	按实际波长设置。可用 gendisp 自动生成相应的散射值。
+精修	temp	TEMP -173	记录测量温度 (°C)	TEMP 温度	SHELX 使用摄氏度。示例 −173 °C 对应 100.15 K。		温度 低温
+精修	size	SIZE 0.3 0.2 0.1	设置晶体尺寸 (mm)	SIZE 长 宽 厚	按毫米记录样品三个方向的尺寸，用于实验部分和吸收信息。		晶体尺寸 样品
+精修	plan	PLAN 20	设置差值峰输出数	PLAN n	指定 SHELXL 输出的峰数。当前地图中的正峰可直接用 qadd 提取。		残余 电子密度 Q峰
+精修	merg	MERG 2	设置 SHELXL 反射合并方式	MERG 类型	MERG 0 保留原指数，1 标准化指数并保留逐条观测，2 按空间群合并。3 和 4 还合并 Friedel 对，4 将 f″ 置零。		Friedel 合并
+精修	exti	EXTI 0.001	设置消光参数初值	EXTI [参数]	用 Ariadne Pro、Rust 或 SHELXL 精修各向同性消光系数。检查强低角反射与其相关性。		消光 修正
+精修	bump	BUMP	生成非键合短接触限制	BUMP [标准差]	让 SHELXL 为过近的非键合原子生成最短距离限制。先用 contact 核对化学环境。		碰撞 短接触
+精修	swat	SWAT 0 2	写入弥散溶剂修正	SWAT g U	用 Ariadne Pro、Rust 或 SHELXL 精修低角弥散溶剂修正。g 是衰减系数，U 的单位为 Å²。		无序 溶剂
+精修	abin	ABIN	读取配套 FAB 的复结构因子	ABIN	让 Ariadne Pro、Rust 或 SHELXL 加入配套 FAB 的部分结构因子。运行 mask 可为当前项目生成 FAB。		溶剂掩膜 SQUEEZE
+精修	fmap	FMAP 2	选择 SHELXL 傅里叶图类型	FMAP 类型	FMAP 2 为差值傅里叶图。若要立即绘制差值密度，请运行 map diff。		Fourier 傅里叶 差峰
+精修	damp	DAMP 0.7	调整精修阻尼	DAMP 阻尼 [最大位移比]	设置 SHELXL 的最小二乘阻尼与单轮位移控制。		收敛 震荡
+精修	more	MORE 2	设置 SHELXL 日志详细程度	MORE 级别	指定 SHELXL 在 LST 中记录的细节。排查精修异常时可提高等级。		日志 输出
+精修	spec	SPEC 0.2	设置特殊位置判据	SPEC 容差	以 Å 指定 SHELXL 搜索特殊位置的距离阈值。可先用 degen 检查位点多重性。		对称性 特殊位置
+精修	neut	NEUT	启用中子散射	NEUT	指定中子散射。调整散射类型与实际波长可同时使用 probe neutron 波长。		中子衍射
+精修	hklf	HKLF 4	指定反射数据格式	HKLF 3 / 4 / 5	3 表示振幅，4 表示强度，5 表示分畴重叠记录。格式须与导入的反射表一致。		数据类型 反射文件
+精修	list	LIST 6	设置 SHELXL 反射文件输出格式	LIST 格式	LIST 6 请求 SHELXL 输出含观测强度、计算振幅与相位的 FCF，可由 map fcf 绘图。		FCF 相位
+精修	acta	ACTA	设置 SHELXL 的 CIF 输出	ACTA [2θ]	请求 SHELXL 写出 CIF，配合 LIST 输出反射与相位信息。		投稿 CIF
+精修	conf	CONF C11 C12 C13 C14	将指定扭转角写入几何表	CONF A B C D	用四个顺序位点指定需列表的扭转角。立即测量可用 torsion。		二面角
+精修	mpla	MPLA 4 C11 C12 C13 C14	列出指定平面与原子偏离量	MPLA n 原子…	以前 n 个位点拟合平面，比较各位点相对该面的有符号偏离。直接显示平面可用 mpln。		共面 偏离
+精修	bond	BOND	生成键长和键角表	BOND [原子…]	请求 SHELXL 在结构表中列出成键几何。当前模型的键长和角度可直接用 bang 查看。		列表 几何
+精修	rtab	RTAB D1 CO N21	指定自定义几何表条目	RTAB 名称 A B [C [D]]	名称为最多四个字符。按位点数列出距离、角度或扭转角。可用 @2_555 指定对称副本。		几何表 距离 自定义
+分析	dist distance	dist CO N21	测量原子间距离	dist A B	支持 A@2_555 对称副本。按顺序传入两个位点，返回距离和可用的标准不确定度。	测量 CO 和 N21 的距离	键长 测量键长 测距 量距 原子间距	测距 距离 测量距离
+分析	angle	angle C13 C14 C15	测量键角	angle A B C	第 2 个原子是夹角顶点。建立角度限制可输入 restrain angle 目标值 标准差 A B C。		量键角 测角	键角
+分析	torsion dihedral	torsion C13 C14 C15 C16	测量二面角	torsion A B C D	依次指定四个位点，围绕中间两个位点定义转轴。		扭转角
+分析	calcvol	calcvol CO	计算配位多面体体积	calcvol [中心原子] [-n]	使用周期性配位环境，按无序组区分构型。体积单位为 Å³。
+分析	calcmass	calcmass C6H6	计算分子量与天然同位素峰	calcmass [化学式] [-min=0.001]	给出分子质量与天然同位素分布。省略化学式使用当前结构，-min 设置峰筛选阈值。		分子量 质谱 同位素
+分析	calcchn	calcchn Fe2(SO4)3·9H2O	计算元素质量分数	calcchn [化学式]	用标准原子量换算各元素质量百分数，支持括号、点号与结晶水。		元素分析 含量
+分析	d2cg	d2cg CO C11 C12 C13 C14	测量到形心与平面的距离	d2cg A B C … [plane]	以第一个位点为测量点，其余位点定义形心。加 plane 以拟合平面为参照。		芳环 π 形心 垂直距离
+分析	lowdin	lowdin	计算晶胞的对称正交化矩阵	lowdin [a b c α β γ]	从晶胞度量矩阵的正定平方根求 Löwdin 对称正交化矩阵。省略六个参数使用当前晶胞。		笛卡尔 坐标变换
+计算	guest n2o	guest	定位 N₂O 客体并拟合占位	guest [x y z dx dy dz] [-m=dual]	自动搜索时省略坐标。手动输入分数中心以及指向 O 端的笛卡尔方向。		Ariadne Pro 氧化亚氮 气体 取向
+晶体	probe scattering	probe	查看或切换散射类型	probe [xray / neutron / electron] [波长]	波长单位为 Å。使用 probe neutron 1.54 可切换到中子衍射。		电子衍射 ED 中子衍射 电子衍射 波长设置
+精修	gendisp	gendisp	根据波长生成色散参数	gendisp [-f] [-n] [-force]	-f 写入完整 SFAC，-n 使用中子散射长度。
+文件	undo un	undo	撤销一次编辑	undo	恢复上一次修改前的状态。一次粘贴的多行命令可整体撤销。		撤回 恢复
+文件	redo	redo	重做已撤销的操作	redo	重新应用上次撤销的修改。撤销后做新编辑会开始新的修改记录。		恢复 取消撤销
+文件	history	history	查看操作记录	history	按时间回顾输入命令和处理步骤。可在命令栏使用上下键调取命令。		历史 日志
+文件	pict picta	pict model.png 2	导出当前结构位图	pict 文件.png [倍率或宽度] [-dpi=300] [-nbg]	数值小于 10 时表示相对视图的放大倍率，较大时表示像素宽度。-nbg 用于透明背景。		截图 保存图片 PNG 分辨率 导出图片 保存图像 截图
+文件	pictps	pictps model.ps	导出 PostScript 投影	pictps 文件.ps	将当前相机下的结构投影写为 PostScript 文件，包含键和标签。		打印 矢量图
+文件	pictpr	pictpr model.pov	导出 POV-Ray 场景	pictpr 文件.pov	生成可继续编辑的 POV-Ray 场景。可在渲染器中修改相机和材质。		渲染 三维
+文件	picts	picts stereo.png	导出左右眼立体图	picts 文件.png [-a=6] [-s=10]	导出成对结构图，-a 控制两幅图的视差角度，-s 指定图间距。		双目 立体图
+文件	svg	svg model.svg	保存矢量图	svg 文件名.svg	分开保留原子、键、热椭球主截面与标签。
+计算	solve	solve	由衍射强度求解结构	solve [引擎]	默认调用 Ariadne Pro。Rust 引擎支持混合相位、电荷翻转、原子投影、Patterson 重原子法和半占位找峰。		直接法 相位 结构求解	求解 解结构
+计算	autosolve	autosolve	自动求解并精修	autosolve [引擎] [轮数] [-p1]	默认由 Rust 按空间群求解并用 Ariadne Pro 精修。指定 rust 可全程本地计算。-p1 调用 Pro 的 P1 联合筛选与独立审查。		无序 结构求解 解结构 相位 求解 精修
+计算	absolute	absolute	估计绝对结构与反演畴分数	absolute [引擎]	在非中心对称结构中使用保留的 Friedel 对估计反演分数。结合标准不确定度判断手性。		Flack Parsons 绝对构型
+计算	symmetry	symmetry	筛选候选空间群	symmetry [引擎]	从晶胞和反射中筛选候选空间群。可用 absences 检查具体消光例外。		空间群 衍射
+计算	joint-refine	joint-refine -same	对同物相的 HKLF 5 反射进行联合精修	joint-refine [引擎] [-same]	需要 HKLF 5 数据与初始结构。-same 让各畴共用同一结构模型，联合优化强度分数。		孪晶 多畴 部分重叠
+反射	omit	OMIT 1 0 1	排除指定反射	OMIT h k l 或 omit -g h k l	按 MERG 方式解释指数，-g 将任意等价观测转为标准指数。原始记录随项目保存。unomit 恢复该组。		离群 异常点
+反射	unomit	unomit 1 0 1	恢复被 OMIT 排除的反射	unomit h k l / all	从 OMIT 列表恢复单组米勒指数，all 清除全部 OMIT 条件。		恢复 剔除
+文件	open reap @reap load	open	打开结构或工作项目	open	打开 CIF、INS、RES 或 .ariadne 项目。可同时选择配套的 HKL 和 FCF 文件。		读取 导入 拖入
+文件	reload	reload	重新读取项目的输入文件	reload	从项目保留的输入文件重建结构。需保留手工修改时先保存项目。		重载 还原
+文件	attach	attach	附加 HKL、FCF、FAB 或实空间网格	attach	将 HKL、MTZ、FCF、FAB 或密度网格附加到当前结构。		关联 反射 导入
+文件	importfrag	importfrag	导入片段并进入定位模式	ImportFrag [文件] [-p=组号] [-o=占位] [-d / -a=6]	将片段放在选区中心或 -at=x,y,z 指定的分数坐标。-d 生成距离限制，-a 约束刚体，-c 可粘贴 FRAG 记录。		片段 导入 客体 XYZ 拟合
+文件	file save export	file model.cif	导出模型、数据、视图或完整项目	file 文件名.扩展名	文件扩展名选择格式，例如 .cif、.ins、.res、.mtz 或 .ariadne。无参数可浏览全部格式。		保存 导出 下载
+文件	cifcreate	cifcreate	生成晶体与衍射文件	cifcreate [文件名.cif]	将当前结构、实验元数据与配套的 SHELX 内容汇入 CIF。导出项可在报告面板核对。		投稿 CIF 导出 结构文件
+文件	report	report	导出可打印的实验报告与结构表	report [文件名.html]	保存可在浏览器中打开和打印的实验及结构报告。		报告 打印 文档
+文件	edit editins editres	edit	打开带语法检查的 SHELX 文本编辑器	edit	以 SHELX 文本查看与修改当前结构，应用时重新解析指令和坐标。		原文 编辑器 INS RES
+选择	sel atoms	sel atoms where ueq > 0.05	按属性选择原子，多个条件用 && 连接	sel atoms where 属性 比较符 值	可按 ueq、occ、part、afix、x、y 或 z 筛选。用 && 连接条件，例如 occ < 1 && part > 0。		原子选择 属性 无序 大椭球
+选择	sel bonds	sel bonds where length > 2	选择满足条件的键两端	sel bonds where length 比较符 距离	length 使用 Å。示例选中所有长度大于 2 Å 的键两端。		选键 长键
+选择	sel near	sel near 3 CO	选择包含晶胞边界对称副本的邻域	sel near 半径 原子	按 Å 指定半径，搜索包含周期性对称副本的近邻，结果关联到独立原子。		周围 邻近 配位
+选择	sel frag	sel frag CO	选择成键片段	sel frag 原子	选取包含给定位点的整个成键片段，可接 isolate sel 单独查看。		分子 配体 片段
+选择	sel rings	sel rings 6	按环大小或组成选择	sel rings [环大小 / 组成]	筛出指定环的成员。输入 6 搜索六元环，省略参数选所有识别出的环。		苯环 芳环
+选择	deselect unsel	deselect	清除选择	deselect	清空原子选择，保留当前显示范围。		取消选择
+选择	mode	mode measure	切换连续点选操作，mode off 退出	mode 操作 [参数] / off	连续点选时重复同一操作。可用 measure、name、split、pack、hadd 等，mode off 退出。		鼠标 连续
+选择	mode name	mode name C 1	按点击顺序命名	mode name [元素] [起始序号]	按点击次序递增序号。示例使第一个点选位点命名为 C1，退出用 mode off。		重命名 编号
+选择	mode grow	mode grow	点击选定位点进行生长	mode grow	点击需要继续显示连接的原子，沿边界展开成键邻居。mode off 退出。		生长 跨胞
+选择	mode pack	mode pack	点击位点展开配位壳	mode pack [半径]	点击中心原子，显示周围给定半径内的对称等价位置。默认半径 3.5 Å。		配位壳 堆积
+选择	mode fixu	mode fixu	点击固定热参数	mode fixu	依次点选需要固定位移参数的原子，解除可用 free U。		固定 ADP 热参数
+选择	mode fixxyz	mode fixxyz	点击固定坐标	mode fixxyz	依次点选需要固定坐标的原子，解除可用 free xyz。		固定 坐标
+选择	mode occu	mode occu 0.5	点击设置占位	mode occu 占位率	按 0 至 1 输入物理占位率，随后点击目标位点。mode off 退出。		占有率
+选择	mode split	mode split 0.4	点击沿位移主轴拆分	mode split [间距]	按最长位移主轴将点击的位点分裂成两个无序位置，默认间距 0.4 Å。		无序 分裂
+选择	mode fit	mode fit	移动和旋转整个选区	mode fit [-s=原组比例]	先选定片段，拖动平移，按 Shift 拖动旋转。-s=0.63 新建取向，原组和副本占原占位的 63% 和 37%。Esc 退出。		拖动 分子 平移 旋转 分裂
+结构	editatom	editatom CO	编辑原子参数	editatom 位点	在原子编辑器中查看位点，核对分数坐标、占位率和热参数。		编辑 位点
+结构	name rename	name C21 C1	重命名原子并更新关联指令	name 旧名 新名	同时改写直接引用这个位点的精修指令和连接。选中单个原子时可省略旧名。		改名 重命名
+结构	element type	element C14 N	改变元素类型	element 位点 元素	更改散射原子类型并保留编号。例中把 C14 改为 N14。		替换 元素
+结构	addatom atom new	addatom C1 0.1 0.2 0.3	按分数坐标添加原子，-cart 使用 Å	addatom 名称 x y z [-cart]	元素从名称识别。默认输入分数坐标，-cart 改用以 Å 表示的笛卡尔坐标。		增加 原子
+结构	move translate shift	move 0.02 0 0 C21	相对平移位点	move Δx Δy Δz [位点…] [-cart]	给现有坐标加上指定向量。默认使用分数坐标，-cart 使用 Å。		平移 移动
+结构	uiso	uiso 0.04 C21	指定各向同性位移参数	uiso U 位点…	将指定位点改为各向同性并固定 Uiso，单位为 Å²。用 free U 允许继续精修。		热参数 ADP
+结构	setcharge	setcharge 2 CO	设置形式电荷	setcharge 电荷数 位点…	以带正负号的整数指定原子的形式电荷。		电荷 氧化态
+结构	conn	conn 6 1.45 CO	控制允许的配位数与成键半径	CONN 最大连接数 [半径] 位点…	控制指定原子的连接识别，半径以 Å 计。可用 BIND 或 FREE 单独干预某一对原子。		成键 配位
+结构	part	part 1 C21	指定无序组，-p=2 -lo 关联两组占位	part 组号 [占位] 位点… [-p=2 -lo]	0 属于公共部分。-p=2 按输入顺序等分为两组，-lo 关联两组为互补占位。		无序 分组 互补
+结构	resi	resi 1 C21	设置残基号	resi 编号 位点…	设置残基编号。给定位点改成 RESI 0 可清除残基归属。		残基 编号
+结构	sort	sort name	按名称、元素、热参数、占位或自定义顺序排列	sort name / z / u / part / occ / resi [-r]	按所选属性排序，-r 反向。骑乘氢随母原子一起移动。		排列 顺序
+结构	fixunit	fixunit	根据位点多重度和占位更新化学组成	fixunit	按位点占位和空间群多重性重新统计每个晶胞内的组成，更新 SFAC 和 UNIT。		化学式 晶胞组成
+结构	delh remh	delh	移除氢原子	delh [位点…]	移除目标氢，适合在重建氢模型前使用。需要只隐藏氢时用 h off。		去氢 删氢
+结构	fixhl	fixhl	按母原子重新编号氢	fixhl	以母原子的编号命名骑乘氢，同一母原子上的多个氢以字母区分。		氢标签 氢编号
+结构	refinehdist	refinehdist	把适用的 AFIX 骑乘组转为可变键长	refinehdist [位点…]	对支持的 AFIX 组开放 X–H 键长精修，并保持骑乘几何。		氢 键长
+结构	himp	himp +0.01	把 X–H 键长调整到给定值，带正负号作增量	himp d [位点…]	d 以 Å 给出。1.00 表示设到 1.00 Å，+0.01 表示在现有长度上加 0.01 Å。		氢键长
+结构	updateafix	updateafix neutron	按内置中子距离或附加的 .dist 表调整骑乘氢	updateafix neutron / 文件.dist [-t]	调整与 AFIX 组匹配的 X–H 距离，-t 按温度增加低温修正。		氢 中子
+分析	describe	describe	列出精修约束和每组氢原子的处理方式	describe	列出已用的限制、约束及氢的精修方式，便于核对实验部分。		骑乘 报告 AFIX
+精修	tria	tria 1.4 1.4 120 C21 C22 C23	由两条边和夹角生成三条距离限制	tria d₁ d₂ 夹角 A B C	按顺序输入 AB、BC 长度和以 B 为顶点的角度。用余弦定理求 AC，生成两条 DFIX 和一条 DANG。		键角 距离 三角形
+精修	chiv	chiv 0 C21	限制手性体积	CHIV 体积 [σ] 中心…	限制中心与相邻三个位点形成的有符号手性体积。目标为零可将中心限制在平面内。		手性 共面
+精修	same	same 2 C13 C14 C15 C23 C24 C25	按选定的两组片段创建几何相似性限制	same 组数 原子…	按相同次序输入各组位点。第一组成为参考，其余组按对应的 1,2 和 1,3 距离施加相似限制。		相似 片段
+精修	radp	radp F11 F12	旋转共享 ADP	radp [间隔角] A B [C …] [-s]	两位点从热椭球主轴估计相对方向，-s 同时精修 U 尺度。多位点绕局部轴等角排布，可用 @angles 和 @vary 指定各角度及精修开关。加前缀 radp -preview 可先看结果。	让 F11 和 F12 旋转共享 ADP	位移参数 热椭球 共享 旋转ADP rotated rotating tensor	旋转共享 旋转共用
+精修	rigid	rigid C13 C14 C15 C16	按选区设置刚体，-s 增加整体缩放自由度	rigid [-s] 原子…	以至少三个非共线位点定义刚体。整体做平移和转动，-s 额外开放统一缩放。		刚体 刚性 片段
+精修	samegroup	samegroup 2 C13 C14 C15 C23 C24 C25	以同样的内部坐标联合精修两个或更多片段	samegroup 组数 原子…	给出两组或多组等长、有序的片段，每组至少三个位点。各组共用内部坐标，外部平移旋转独立。		约束 NCS 相同
+精修	restcheck restraints	restcheck	检查各条限制的偏差	restcheck	用当前结构重算各条精修限制，列出标准化偏差最大的项。点行定位对应位点。支持对称像和残基选择。		检查限制残差 几何限制 约束 标准差 约束冲突 诊断	检查精修限制
+精修	restrain	restrain angle 120 1 C13 C14 C15	限制键角、扭转角或位移参数	restrain angle 角度 σ A B C	角度和标准差均用度。angle 用三个位点，torsion 用四个。还支持 adp Ueq、adp volume 和 SHELX 限制。		角度 二面角 限制
+精修	constrain	constrain same group 2 C13 C14 C15 C23 C24 C25	设置同组约束或共享参数	constrain same group 组数 原子…	同组变换需每组至少三个位点。constrain xyz 共享坐标，constrain U 共享位移参数。		约束 坐标 ADP
+精修	sump	sump 1 0.01 C11 C12	限制自由变量的线性组合	SUMP 目标 σ 系数₁ 编号₁ …	每对数值指定系数与自由变量编号。也可用位点名自动生成占位变量并限制总和。		占位 线性组合 FVAR
+精修	rrings	rrings	为环生成平面和距离限制	rrings [原子…]	识别所选环，生成平面与环内距离限制。无选区时对匹配的环使用。		共面 苯环 芳环
+精修	restrain isor	restrain ISOR 0.01 C11	按名称添加精修限制	restrain ISOR σ 位点…	给选定原子施加接近各向同性的限制。需要共用位移参数时使用 constrain U。		位移参数
+精修	wght	WGHT 0.05 0	调整精修权重	WGHT a [b c d e f]	前两项控制强度的二次和一次方差。c 和 e 引入分辨率，d 是常数项，f 为 Fo² 在 P 中的比例。六参数可用 Ariadne Pro、Rust 和 SHELXL。		权重 误差 残差 weight
+精修	updatewght	updatewght	采用建议权重	updatewght [a b …]	默认使用 RES 末尾或刚拟合的建议值。带参数时直接采用给定系数。可通过撤销恢复。	采用建议权重	标准差 优化权重
+分析	suggestwght	suggestwght	按偏差估计精修权重	suggestwght	按反射强度分箱拟合残差方差中的非负一次项与二次项。可在精修面板比较再采用。	计算建议权重	权重拟合
+分析	graphsr	graphsr -b=22	查看分辨率与结构因子比值	graphsr [-b=22]	按 sinθ/λ 分箱计算 ΣFo/ΣFc，并拟合三次曲线。优先用 FCF 中的计算值，否则使用当前模型。		残差 尺度 偏差 分辨率
+分析	graphpd	graphpd -r=0.02	按实验波长模拟粉末衍射	graphpd [-r=0.1]	步长以 2θ 度数表示，计算至 d = 0.7 Å 或波长允许的最高角度。采用随角度变化的高斯展宽。		PXRD 谱图
+精修	asr	asr	启用反演孪晶精修	asr	用于非中心对称模型。缺少的 TWIN 或 BASF 会补入，默认第二畴分数为 0.2。保留 Friedel 对有利于判断绝对结构。		Flack 反演 孪晶
+精修	shel	shel 20 0.8	设置 d 间距上下限	SHEL d最大 d最小	按 Å 指定低分辨率到高分辨率的 d 间距范围。示例保留 20 到 0.8 Å 范围内的反射。		分辨率 截断
+精修	instructions lstins	lstins	列出精修指令	lstins [指令名]	列出当前模型的精修指令与序号。可用 lstins DFIX 单独查看键长限制。		列表 查看 SHELX
+精修	addins	addins ANIS	添加 SHELX 指令	addins SHELX指令	按原文写入一条精修指令，适合使用特定的 SHELXL 选项。用 lstins 查看结果。		手动 添加指令
+精修	delins	delins #1	删除第几条指令或按指令名删除	delins #序号 / 指令名	先用 lstins 查看序号。指定名称会删除同名指令，指定序号仅删除一行。		取消限制 删除指令
+视图	cell	cell on	显示晶胞棱	cell on / off	显示晶胞边界。若要修改边长和夹角，请用 cellset。		晶格 单胞 盒子	晶胞
+视图	h hydrogen hydrogens	h off	切换氢原子可见性	h on / off	显示或隐藏模型中的氢原子和氘。省略参数可以来回切换。		氢原子 隐藏
+视图	q qpeaks peaks	q on	切换 Q 峰可见性	q on / off	显示或隐藏差值峰。要从当前密度图提取正峰，请用 qadd。		Q峰 差值峰 隐藏
+视图	showp	showp 0 1	仅显示指定的无序分组	showp 组号… / all	仅显示列出的 PART。组 0 为公共部分，showp all 可恢复全部构象。		无序 构象
+视图	ads	ads elp CO	单独指定选中位点的绘制样式	ads 样式 [原子…]	elp 显示热椭球，ball 绘制球棍。仅修改指定的位点。全局样式使用 style。		ADP 球棍 绘制 热参数
+视图	arad	arad vdw	按范德华半径、共价半径或 Uiso 绘制	arad vdw / cov / isot / bond	按范德华半径、共价半径、位移参数或键大小显示位点。可配合 azoom 调整。		原子半径 大小
+视图	brad	brad 0.09	指定键半径	brad 半径	半径以 Å 给出。减小数值可以减少连接线对热椭球的遮挡。		粗细 键宽
+视图	azoom	azoom 120	按百分比调整原子尺寸	azoom 百分比	100 为原始比例，120 将绘制的原子放大至 1.2 倍。		放大 大小
+视图	qpeakscale	qpeakscale 1.3	缩放 Q 峰	qpeakscale 倍率	按倍数改变 Q 峰的绘制尺寸，原始峰高仍按电子密度记录。		残余峰 大小
+视图	setfont	setfont 14	更改标签字号	setfont 字号	设置标签文字的绘制大小，范围 7 至 48。		标签 文字 字体
+视图	grad bg background	grad #ffffff #edf1f0	设置纯色或渐变背景	grad 颜色 [颜色…]	用十六进制色值指定纯色或多色渐变背景，最多四种颜色。		背景色 画布
+视图	zoom	zoom 1.5	设置投影缩放	zoom [倍率]	无参数查询视图缩放，数值 1 为原始倍率。可用滚轮连续控制。		放大 缩小
+视图	matr along view	matr 1 1 0	沿晶向观察或指定旋转矩阵	matr u v w / 九个矩阵元素	按晶胞基向量的线性组合指定观察方向，或按行输入旋转矩阵。		晶向 投影 视角
+视图	rota rotate	rota y 30	按角度旋转视图	rota 轴 角度	可给 x、y、z 或三个方向分量。角度以度为单位，可为负值。		转动
+视图	direction	direction	读取当前观察方向	direction	读取当前相机的观察方向，可结合 matr 重现视角。		视角 晶向
+视图	center centre focus	centre CO	聚焦选区	centre [位点…]	将目标位点或当前选区移到窗口中央，便于检查局部结构。		居中 缩放 定位
+视图	clear	clear	清除标注和选区	clear	清除测量、标注、氢键虚线和选区。重新设置整套显示参数用 reset。		清屏 测量
+视图	save view	save view front	保存命名的显示设置	save view 名称	给当前视图命名，稍后可用 load view 名称 恢复。		视角 保存
+晶体	asu trim	asu	返回不对称单元	asu	收回堆积和对称生成的显示副本，回到独立原子。		不对称单元 收回
+晶体	grow	grow 2	跨周期边界逐层生长	grow [层数] [位点…] [-w]	沿跨晶胞成键网络逐层补齐邻居。省略层数再执行一次会继续生长。		扩展 对称 完整分子
+晶体	shell	shell 4 CO	按半径展开邻域	shell 半径 [中心…]	显示指定中心周围给定 Å 半径内的晶体环境，包含相邻晶胞的副本。		配位壳 邻近
+晶体	sgen	sgen 2_555	按指定对称操作生成副本	sgen 操作编号_平移码 [位点…]	例如 2_555 表示第 2 个对称操作，无额外平移。也可给出 -x,-y,-z 等表达式。		对称 副本 EQIV
+晶体	sginfo lstsymm	sginfo	空间群信息与所有坐标操作	sginfo	查看当前空间群的对称操作及对应序号，序号可用于指定等价位置。		空间群 操作列表	空间群
+晶体	sg sgs changesg	sgs P -1	查看或设置空间群	sg [空间群]	无参数显示当前群。可给国际表编号或 Hermann–Mauguin 符号，重新设置模型对称操作。		改空间群 对称性 更换空间群 改变空间群 设置空间群
+晶体	p1	p1	将模型展开到 P1	p1	生成当前晶胞内的全部独立位点，转为 P1。用 supercell 建立更大的重复单元。		展开 降对称
+晶体	reindex transform	reindex 0 1 0 1 0 0 0 0 -1	同步转换晶胞、原子、位移张量与反射	reindex m₁₁ … m₃₃	按行给出作用于列向量 hkl 的矩阵。晶胞、坐标、位移张量与配套反射同步变换。		重指标 换轴 轴变换 更换晶轴
+晶体	cellset	cellset 10 10 10 90 90 90	修改晶胞参数	cellset [波长] a b c α β γ	边长和波长用 Å，角度用度。示例给出边长 10 Å 的立方晶胞。		晶格参数 单胞
+晶体	origin	origin 0.5 0 0	变换原点	origin x y z	对各位点施加同一分数坐标平移，同时调整对称操作与引用的等价位置。		原点 平移
+晶体	compaq	compaq	组合跨晶胞片段	compaq [位点…]	沿键重组跨越边界的断开片段，将成键原子移到邻近晶胞副本。		完整分子 跨胞 修复
+晶体	match fit align	match	最小二乘叠合结构	match [对应位点…]	先载入叠合结构或选取两个独立片段。通过对应原子最小化笛卡尔坐标的 RMSD。		叠合 对齐 RMSD
+晶体	ofiledel ofiledelete	ofiledel 1	移除指定叠合层	ofiledel [序号]	序号从 1 开始，默认移除第一个参考结构。		叠合 删除
+分析	check validate analysemodel	check	检查位点、对称性、短接触和位移参数	check	查看异常位点、短接触、对称性和非正定热张量，结合对应位点复查模型。		检查 NPD 验证 检查结构 模型检查	检查
+分析	molinfo	molinfo	估计分子表面积与体积	molinfo [原子…]	按原子范德华球估计可见表面与并集体积。无选区时统计不对称单元中的所有真实原子。		体积 面积
+分析	fitchn	fitchn C6H6 H2O C2H6O C:82 H:8.5	按实测百分比拟合一至三种溶剂	fitchn 主体 溶剂… C:百分数 H:百分数 …	主体和一至三种待拟合溶剂按化学式给出，后接实测元素质量百分数。		CHN 元素分析 客体
+分析	formula composition stat	formula	化学式、质量分数、密度与 F(000)	formula	结合晶胞中的位点多重性、元素与占位计算组成，并给出质量、密度与 F(000)。		分子量 晶体密度	分子式 化学式
+分析	bang geometry	bang	键长和键角	bang [位点…]	列出涉及这些位点的键长和键角。若有方差数据，同时给出标准不确定度。		几何表 键距 键角
+分析	contact contacts	contact 3.5 CO	查找晶体中的短接触	contact [半径] [中心…]	以 Å 指定截断距离。输出配对位点、对称关系和实际距离，默认 3.5 Å。		接触 氢键 近邻
+分析	hbond hbonds	hbond	检查供受体距离与氢键角度，-a 添加指令	hbond [角度 距离] [-a]	从已定位的氢、母原子与相邻受体测量氢键几何。-a 把符合条件的氢键写入模型。		供体 受体	氢键
+分析	htab	htab 120 3.4	添加 HTAB 与 EQIV，-g 展开，-c 为碳供体写入 RTAB	htab [最小角度 最大距离] [-g] [-c]	用度和 Å 设定筛选条件。写入氢键及其 EQIV，-c 包括碳供体并生成 RTAB。		氢键表 对称
+分析	rsa chirality	rsa	按 CIP 优先顺序识别手性中心	rsa [位点…] [-g] [-a] [-d] [-explicit]	从实际四配位几何判断 R/S。-g 在结构上标注，-a 同时列出并列项，-d 显示各层比较。-explicit 只使用已指定的键级。	检查手性	CIP 构型 R/S 立体化学 手性中心 异构体
+分析	pipi	pipi	查找芳环堆积	pipi [最大距离 最大偏移] [-r=组成] [-g]	默认检查 C6 和 NC5 的环面，形心距 ≤ 4 Å、偏移 ≤ 3 Å。-r=C4N2 补充环组成，-all 扩大环类型，-g 展开并标距。	查找π堆积	π堆积 芳香相互作用
+分析	pisig	pisig 4 25	查找环上方的原子与 π 接触	pisig [距离 夹角] [-both / -reverse] [-r=组成] [-g]	默认筛选距环心 2–4 Å、偏离法线 ≤ 25° 的正面近邻。法向绝对值最大分量为正。-reverse 查背面，-both 查双面，-g 展开标距。		π接触 πσ CHπ 氢 芳环
+分析	mpln plane	mpln C13 C14 C15 C16	拟合最小二乘平面	mpln A B C [D …]	至少三个非共线位点。绘制拟合面并返回各点偏差及整体 RMS。		平面 法线 拟合
+分析	scalen	scalen	测量最近两个拟合平面间的法向距离	scalen	先用两次 mpln 定义平面。沿第一个平面的法线测量到第二个平面的距离。		面距 面间距
+分析	centroid	centroid C13 C14 C15 C16	标出几何中心	centroid A B [C …]	计算等权几何中心，输出分数坐标和笛卡尔坐标。需要将其添加到位点表时用 cent。		中心 形心
+反射	hklview reciprocal	hklview	进入倒易空间	hklview	切换到倒易点阵。可切片、按 I/σ 过滤并点选反射。		倒空间 衍射点
+反射	hklstat reflections	hklstat	反射覆盖、冗余度、合并统计及分辨率分壳	hklstat [-f]	按分辨率壳层报告反射覆盖与一致性。-f 将 Friedel 对合并统计。		完整度 Rint 冗余度
+反射	calcr factors	calcr	计算结构因子、比例和 R 因子	calcr [-u]	对当前坐标计算结构因子和最优比例，返回 R1、wR2 与残差。-u 采用未合并数据。		R因子 精修质量	R1 R因子
+反射	wilson	wilson	Wilson 统计与温度因子估算	wilson	按分辨率分组比较实测强度与原子散射，估计总体温度因子和尺度。		B因子 标度
+反射	powder pxrd	powder	模拟粉末衍射	powder [波长 起点 终点 步长 半高宽]	波长用 Å，衍射角、步长和半高宽均按 2θ 度数输入。X 射线默认波长为 1.54056 Å。		粉末衍射 PXRD 模拟	粉末衍射
+反射	hkledit edithkl	hkledit	检查或编辑强度与标准差	hkledit [行号 I σ]	无参数打开反射编辑器。用表中从 1 开始的记录序号修改单条强度，σ 必须为正。		反射表 编辑
+反射	hklexclude excludehkl	hklexclude -h=0	按指数排除反射	hklexclude h k l / -h=值 -k=值 -l=值	按完整指数或分量筛选。示例排除 h = 0 的记录，hklappend 可恢复。		屏蔽 离群值 剔除
+反射	hklmerge	hklmerge	按对称性合并等价反射	hklmerge [-f] [-shelx]	默认按方差倒数加权。-shelx 以 max(I, 3σ)/σ² 加权，结合组内离散程度确定 σ。-f 同时合并 Friedel 对。可整体撤销。		合并反射 独立反射
+密度	density	density	查看电子密度	density	切换到密度视图。用 map diff 计算当前结构的差值图，structure 返回结构视图。		电子密度 三维
+密度	calcpatt patterson	patterson	计算 Patterson 函数	patterson [步长]	由强度生成 Patterson 图，网格步长以 Å 给出。峰对应晶胞内的原子间矢量。		帕特森 重原子
+密度	calcvoid voids void	calcvoid 1.2 0.25	按探针半径和步长计算空隙	calcvoid [探针半径 网格步长]	半径和步长均用 Å。改变探针半径可以比较不同尺寸客体的可及空间。		孔隙 孔道 空腔
+密度	mask squeeze	mask 1.2 0.25 10	迭代溶剂掩膜，生成 FAB 修正	mask [探针半径 步长 迭代数] [-shrink=回缩半径]	在探针扫过的体积中迭代恢复溶剂密度和零频项，生成复结构因子 FAB。输入 voide -grid 查看各空隙积分，添加 ABIN 后用于精修。		溶剂 扣除 掩膜
+密度	qadd	qadd 10	提取正密度峰为 Q 位点	qadd [峰数]	先计算 map diff。用最强的若干个正峰替换项目现有的 Q 位点。		加峰 残余峰 差值图
+计算	platon	platon	运行本机 PLATON 检查	platon	用已配置的本机 PLATON 对结构副本运行检查，输出保存在任务记录中。		检查 验证 checkCIF
+计算	olex2c	olex2c info CO	调用本机控制台核对参考结果	olex2c 命令 参数…	将给出的命令送到已配置的 Olex2 控制台，输入文件来自当前模型的副本。		参考 比较 外部
+计算	engine	engine ariadne-pro inspect	选择注册的引擎和任务	engine 引擎标识 操作 [JSON 参数]	在任务面板查看引擎支持的操作。JSON 对象可传递自定义选项。		插件 扩展 API Ariadne Pro
+计算	refprogress	refprogress	查看当前精修进度	refprogress	任务列表显示正在计算的模型、当前步、拟合指标与耗时。选择任务可以查看实时变化。	查看精修进度	实时 拟合 计算进度 进程 任务	精修进度 计算进度
+脚本	setolex2refinementlistener	SetOlex2RefinementListener(on)	切换精修进度显示	SetOlex2RefinementListener([on/off])	开关当前项目的实时精修读数。空括号查询状态。精修完成后仍可查看完整的收敛曲线。		监听 精修 进度 计算
+脚本	setolex2refinementinterrupt	SetOlex2RefinementInterrupt()	停止当前项目的精修	SetOlex2RefinementInterrupt([on/off])	停止此项目最近启动且仍在计算的精修任务。传入 off 时继续计算。停止后保留提交的模型。	停止精修	停止 终止 中断 精修
+脚本	wait	wait 100	延后后续客户端操作	wait 毫秒数 [-r]	以毫秒为单位等待，客户端等待期间服务仍可处理其他窗口的操作。		等待 延时 毫秒
+脚本	waitfor	waitfor process	等待计算完成	waitfor process | refine | 任务编号	等待本项目最近的计算、精修或指定任务。完成后可打开任务检查结果。rota、fade、xfader 等待画面更新。		等待 进度 计算 结果
+计算	stop abort	stop	停止正在执行的任务	stop	请求终止正在执行的后台计算。也可在任务列表中指定要取消的任务。		中止 取消
+脚本	def macro	macro focusco sel CO >> centre	定义可带参数的命令序列	macro 名称 操作 [>> 操作…]	定义后输入宏名即可执行。用 $1、$2 引用顺序参数，多步编辑可整体撤销。		自动化 批处理
+脚本	lstmacro macros	lstmacro	列出宏和别名	lstmacro	查看当前项目的宏与别名，包含定义内容。		命令序列
+脚本	setvar	setvar probe 1.2	设置脚本变量	setvar 名称 值	把一个值存入当前项目，命令中用美元符号和花括号引用变量。		变量 参数
+脚本	help ? lstmac lstfun commands	help 距离	搜索命令和用例	help [关键词…]	按名称、用途和参数搜索。按 ⌘ / 或 Ctrl / 即可在结构旁边打开速查。		指令速查 说明 快捷键
+晶体	niggli reducecell	niggli	预览 Niggli 原胞和重指标矩阵，加 -a 变换晶胞、坐标、U 和反射	niggli [-a]	计算 Niggli 约化原胞及其换基矩阵。-a 同时转换晶胞、位点、ADP 和反射。		约化晶胞 标准化
+晶体	primitive	primitive	预览原胞，加 -a 采用	primitive [-a]	从有心点阵计算原始晶胞和对应换基矩阵，-a 将变换用于当前结构。		原胞 去中心
+晶体	sge	sge	按度量、消光、等价反射和 E 分布筛选空间群	sge [空间群列表] [-e=容差]	由度量、系统消光、等价反射和 E 分布筛选。候选群短名可用分号分隔。		空间群 消光 Laue
+晶体	testsymm findsymm	testsymm -e=0.1	按坐标和元素搜索对称操作与原点，加 -h 包含氢	testsymm [-e=0.1] [-h]	用相同元素的坐标匹配空间群操作和原点，容差以 Å 表示。-h 包含氢。		漏对称 空间群
+晶体	symmetrize	symmetrize	在 P1 模型中合并等价位点，投影到匹配的空间群	symmetrize [空间群] [-e=0.1]	先在 P1 结构上运行 testsymm。再将操作匹配的位点合并并投影到目标空间群。		升对称 合并
+分析	network fragments polymeric	network	周期商图的独立片段、跨胞平移和维数	network	对周期成键网络求独立平移的秩，给出各成分及从分子到三维骨架的维数。		网络 维度 配位聚合物
+反射	twinsearch testtwin twinscreen	twinsearch	枚举倒易格孪晶操作并拟合双畴强度	twinsearch [度量容差]	对候选二重操作比较畴分数、强度残差和拟合改善。需要观测反射与结构。		孪晶矩阵 双畴	孪晶 孪晶矩阵
+反射	ltest	ltest	正强度非中心反射的局部差值分布	ltest	对 HKLF 4 中非中心的正强度做局部差值检验，比较归一化分布。		孪晶 统计
+反射	hklf5	hklf5	按 TWIN 将完整重叠强度转为有符号 HKLF 5 分量	hklf5 [九个整格矩阵元素]	使用给定矩阵或已写入的 TWIN 展开重叠反射分量。部分重叠可用 partialtwin。		生成 孪晶数据 重叠
+反射	hklsplit	hklsplit 1	提取指定畴的独立强度	hklsplit 畴号	从 HKLF 5 数据中提取某一畴的独立强度，畴号从 1 开始。		分畴 拆分
+反射	detwin	detwin 1	HKLF 4 配对代数分离或 HKLF 5 按模型拆分	detwin [畴号]	双畴 HKLF 4 采用成对强度反演。HKLF 5 根据当前结构和畴分数分配重叠强度。		去孪晶 分离
+计算	twins	twins	后台筛查孪晶操作、可识别性和 R1 变化	twins [引擎]	在后台评估候选孪晶操作和拟合改善，结果中可查看候选畴分数。		孪晶 诊断
+计算	twin-solve	twin-solve	Ariadne Pro 的 P1 二阶孪晶求解，先输入 TWIN 操作	twin-solve	需要 P1 结构的晶胞与成分、反射及非反演的二阶 TWIN 矩阵。按多畴关系求解。		孪晶 求解 Ariadne Pro
+脚本	xf.au.getatomcount	xf.au.GetAtomCount()	统计原子数	xf.au.GetAtomCount()	输入元素符号可只统计该元素。无参数统计不对称单元的全部位点，包括 Q 峰。
+脚本	xf.au.getatomlabel	xf.au.GetAtomLabel(0)	读取原子标签	xf.au.GetAtomLabel(0)	按原子表中从 0 开始的索引查询标签。第二个参数为 true 时包含残基号。
+脚本	xf.au.getatomname	xf.au.GetAtomName(0)	读取完整位点名	xf.au.GetAtomName(0)	返回包含残基号的唯一名称。原子表索引从 0 开始。
+脚本	xf.au.getatomtype	xf.au.GetAtomType(0)	读取元素类型	xf.au.GetAtomType(0)	按索引读取元素符号，包括表示残余峰的 Q。
+脚本	xf.au.getatomcrd	xf.au.GetAtomCrd(0)	读出分数坐标	xf.au.GetAtomCrd(0)	返回 x、y、z 三个分数坐标。索引 0 为原子表第一行。
+脚本	xf.au.getatomoccu	xf.au.GetAtomOccu(0)	读取 SHELX 位点占位	xf.au.GetAtomOccu(0)	返回已经乘以特殊位置多重度比值的占位，供写入 SHELX 时使用。
+脚本	xf.au.getatomu	xf.au.GetAtomU(0)	读取笛卡尔位移张量	xf.au.GetAtomU(0)	各向异性按 11、22、33、12、13、23 返回六个笛卡尔分量。各向同性返回 Uiso，单位为 Å²。
+脚本	xf.au.getatomuiso	xf.au.GetAtomUiso(0)	读取 Uiso 或 Ueq	xf.au.GetAtomUiso(0)	各向异性位点返回等效各向同性位移，单位为 Å²。
+脚本	xf.au.getatomafix	xf.au.GetAtomAfix(11)	查看 AFIX	xf.au.GetAtomAfix(11)	按从 0 开始的索引查询几何组代码，0 表示未指定 AFIX。
+脚本	xf.au.getatompart	xf.au.GetAtomPart(0)	查看 PART	xf.au.GetAtomPart(0)	返回该位点所属无序组的有符号编号。
+脚本	xf.au.ispeak	xf.au.IsPeak(0)	判断是否为差值峰	xf.au.IsPeak(0)	按从 0 开始的位点编号返回布尔值。
+脚本	xf.au.getpeak	xf.au.GetPeak(49)	读取残余峰高	xf.au.GetPeak(49)	返回峰高记录。普通位点返回 0。
+脚本	xf.au.isatomdeleted	xf.au.IsAtomDeleted(0)	检查位点的删除状态	xf.au.IsAtomDeleted(0)	原子表只存放有效位点。删除后连续重排索引，应重新取得位点编号。
+脚本	xf.au.setatomlabel	xf.au.SetAtomLabel(0,Co1)	按编号重命名位点	xf.au.SetAtomLabel(0,Co1)	第一个参数是从 0 开始的索引，第二个参数为新名称。相关引用一同更新。
+脚本	xf.au.setatomcrd	xf.au.SetAtomCrd(0,0.5,0.5,0.5)	按编号设置坐标	xf.au.SetAtomCrd(0,0.5,0.5,0.5)	索引后依次填入 x、y、z 分数坐标。
+脚本	xf.au.setatompart	xf.au.SetAtomPart(0,1)	按编号设置 PART	xf.au.SetAtomPart(0,1)	第一个参数为位点编号，第二个参数为无序组编号。
+脚本	xf.au.setatomoccu	xf.au.SetAtomOccu(0,11)	按 SHELX 编码设置占位	xf.au.SetAtomOccu(0,11)	第一个参数为位点编号，第二个为 SOF。一般位置的 11 表示固定满占位。
+脚本	xf.au.setatomdisp	xf.au.SetAtomDisp(0,0.35,0.97)	设置位点的异常散射	xf.au.SetAtomDisp(0,0.35,0.97)	位点索引后依次传入 f′ 和 f″。此位点的设置优先于元素的色散表。
+脚本	xf.au.setatomu	xf.au.SetAtomU(0,0.025)	按编号写入位移参数	xf.au.SetAtomU(0,0.025)	给一个 Uiso 或按 11、22、33、12、13、23 写入六个笛卡尔位移分量，单位为 Å²。
+脚本	xf.au.newatom	xf.au.NewAtom(C1,0.43,0.21,0.32)	按分数坐标新建位点	xf.au.NewAtom(C1,0.43,0.21,0.32)	依次传入标签、三个分数坐标和可选的位点占位。返回从 0 开始的编号。
+脚本	xf.au.getcell	xf.au.GetCell()	读取晶胞参数	xf.au.GetCell()	返回 a、b、c、α、β、γ。也可输入 a 或 beta 等单个参数名。
+脚本	xf.au.getcellvolume	xf.au.GetCellVolume()	查询晶胞体积	xf.au.GetCellVolume()	按当前晶胞边长和夹角返回体积，单位为 Å³。
+脚本	xf.au.getcellsymm	xf.au.GetCellSymm()	读取空间群短名	xf.au.GetCellSymm()	按当前模型的对称操作匹配空间群符号。
+脚本	xf.au.getauvolume	xf.au.GetAUVolume()	计算不对称单元体积	xf.au.GetAUVolume()	以晶胞体积除以一般位置的等价位置数，单位为 Å³。
+脚本	xf.au.orthogonalise	xf.au.Orthogonalise(0.5,0.5,0.5)	分数坐标转直角坐标	xf.au.Orthogonalise(0.5,0.5,0.5)	将 x、y、z 分量乘以正交化矩阵，返回笛卡尔坐标，单位为 Å。
+脚本	xf.au.fractionalise	xf.au.Fractionalise(1,2,3)	直角坐标转分数坐标	xf.au.Fractionalise(1,2,3)	输入以 Å 表示的三个笛卡尔分量，使用当前晶胞求分数坐标。
+脚本	xf.au.getz	xf.au.GetZ()	读取晶胞内化学式单元数	xf.au.GetZ()	返回当前结构的 Z。用于从晶胞组成换算化学式。
+脚本	xf.au.getzprime	xf.au.GetZprime()	读取 Z′	xf.au.GetZprime()	返回每个不对称单元所含的化学式单元数。
+脚本	xf.au.setz	xf.au.SetZ(2)	设置 Z	xf.au.SetZ(2)	输入每个晶胞的化学式单元数，按晶体对称性换算 Z′。
+脚本	xf.au.setzprime	xf.au.SetZprime(1)	设置 Z′	xf.au.SetZprime(1)	输入每个不对称单元中的化学式单元数，按对称操作数换算 Z。
+脚本	xf.au.getweight	xf.au.GetWeight()	按位点计算相对质量	xf.au.GetWeight()	按当前位点计算质量。可输入数值作为额外乘数。
+脚本	xf.au.getformula	xf.au.GetFormula()	按位点查看化学式	xf.au.GetFormula()	从模型内实际位点与占位求组成。声明的 SFAC 和 UNIT 可用 xf.GetFormula() 查询。
+脚本	xf.au.npdcount	xf.au.NPDCount()	统计非正定 ADP	xf.au.NPDCount()	检查所有真实位点的笛卡尔热张量。sel npd 可以直接选中异常位点。
+脚本	xf.getformula	xf.GetFormula()	查询声明的化学式	xf.GetFormula()	依据 SFAC、UNIT 和 Z 返回化学式，未给定时按模型统计。
+脚本	xf.setformula	xf.SetFormula(C16H16CoF6N4O4S2)	指定化学式	xf.SetFormula(C16H16CoF6N4O4S2)	按给定组成更新声明，将每化学式单元的用量换算为晶胞用量。
+脚本	xf.getmass	xf.GetMass()	查询相对分子质量	xf.GetMass()	按结构组成、元素质量和位点占位计算。
+脚本	xf.getdensity	xf.GetDensity()	计算晶体密度	xf.GetDensity()	由晶胞内质量和晶胞体积换算，单位为 g/cm³。
+脚本	xf.getf000	xf.GetF000()	计算零角结构因子	xf.GetF000()	使用模型组成及色散项计算 F(000)。
+脚本	xf.getmu	xf.GetMu()	计算线性吸收系数	xf.GetMu()	使用当前组成和波长计算 μ，单位为 mm⁻¹。
+脚本	calcabs	CalcAbs()	查看吸收系数	CalcAbs()	用实验波长和模型中元素的衰减系数估计线性吸收，单位为 mm⁻¹。
+脚本	xf.uc.volume	xf.uc.Volume()	读取晶胞体积	xf.uc.Volume()	按晶胞度量计算体积，单位为 Å³。
+脚本	xf.uc.volumeex	xf.uc.VolumeEx()	读取晶胞体积及其不确定度	xf.uc.VolumeEx()	以晶体学括号格式输出数值。晶胞有误差时传播至体积。
+脚本	xf.uc.cellex	xf.uc.CellEx(a)	读取晶胞参数和标准不确定度	xf.uc.CellEx(a)	参数名可为 a、b、c、alpha、beta 或 gamma。
+脚本	xf.uc.matrixcount	xf.uc.MatrixCount()	查询对称操作数	xf.uc.MatrixCount()	包含点群操作与点阵平移生成的全部操作。
+脚本	xf.uc.closest	xf.uc.Closest(0.5,0.5,0.5)	查询最近位点	xf.uc.Closest(0.5,0.5,0.5)	输入分数坐标。考虑对称性与平移，返回名称及最短距离，单位为 Å。
+脚本	vvol	VVol()	查看晶胞体积	VVol()	由当前晶胞求体积，单位为 Å³。
+脚本	xf.latt.isgrown	xf.latt.IsGrown()	查询扩展显示状态	xf.latt.IsGrown()	比较当前绘制场景和不对称单元的位点数量。
+脚本	xf.latt.getmoiety	xf.latt.GetMoiety()	查看独立片段组成	xf.latt.GetMoiety()	列出周期网络各独立成分，便于区分骨架与分子。
+脚本	xf.latt.getfragmentcount	xf.latt.GetFragmentCount()	查询独立片段数	xf.latt.GetFragmentCount()	用跨晶胞的成键网络识别对称独立的成分。
+脚本	xf.latt.getfragmentatoms	xf.latt.GetFragmentAtoms(0)	列出片段原子	xf.latt.GetFragmentAtoms(0)	按从 0 开始的片段编号，返回该片段的原子名称。
+脚本	xf.latt.ispolymeric	xf.latt.IsPolymeric()	判断周期成键延伸	xf.latt.IsPolymeric()	可指定片段序号。无参数时检验是否有沿晶格方向延伸的成分。
+脚本	xf.rm.fvar	xf.rm.FVar(0)	读写自由变量	xf.rm.FVar(0)	此函数编号从 0 开始，0 对应总比例因子。第二个参数可选，用于赋值。
+脚本	xf.rm.osf	xf.rm.OSF()	读写总比例因子	xf.rm.OSF()	无参数读取首项自由变量，也可输入正数设置新的比例初值。
+脚本	xf.rm.basf	xf.rm.BASF(0,0.2)	读写孪晶分数	xf.rm.BASF(0,0.2)	附加畴索引从 0 开始。省略第二个参数可读取已有 BASF。
+脚本	xf.rm.swat	xf.rm.SWAT()	查看溶剂修正参数	xf.rm.SWAT()	无参数时查看 SWAT。给出 g 和 U 后更新对应 SHELX 指令。
+脚本	xf.rm.hasoccu	xf.rm.HasOccu()	检查占位自由度	xf.rm.HasOccu()	检查是否存在自由占位或与 FVAR 相连的位点。
+脚本	xf.rm.exti	xf.rm.Exti()	查看消光系数	xf.rm.Exti()	无参数读取 EXTI，给一个数值则设置消光系数初值。
+脚本	xf.rm.completeness	xf.rm.Completeness(25,true)	计算指定 θ 角内的完整度	xf.rm.Completeness(25,true)	以度输入 θ，第二个参数指定是否合并 Friedel 对。返回 0 至 1 的比值。
+脚本	xf.rm.maxindex	xf.rm.MaxIndex()	查询反射指标范围	xf.rm.MaxIndex()	无参数时返回实测最大绝对指标。传入 2θ 时由波长与晶胞计算理论范围。
+脚本	xf.rm.modelsrc	xf.rm.ModelSrc()	读写结构求解方法	xf.rm.ModelSrc()	从当前实验元数据查询求解来源。也可输入字符串写入。
+脚本	xf.rm.sharedisp	xf.rm.ShareDisp(2,3,4)	共享异常散射系数	xf.rm.ShareDisp(2,3,4)	用第一个位点的 f′、f″ 设置后续位点。参数可用原子表编号或位点名。
+脚本	xf.rm.newafixgroup	xf.rm.NewAfixGroup(43,C14,H14)	按原子编号创建几何约束	xf.rm.NewAfixGroup(43,C14,H14)	第一个参数是 AFIX 类型，后面给出母原子和从属位点。
+脚本	xf.rm.newrestraint	xf.rm.NewRestraint(DFIX,1.5,C12,C13)	按原子编号或名称创建限制	xf.rm.NewRestraint(DFIX,1.5,C12,C13)	DFIX 和 DANG 在位点前给目标长度。可用 -s1=0.02 指定标准差，位点编号由 0 开始。
+脚本	xf.rm.storeparam	xf.rm.StoreParam(name,value)	保存精修参数	xf.rm.StoreParam(name,value)	按名称存入当前项目的精修元数据。
+脚本	xf.rm.clearparams	xf.rm.ClearParams(name)	清理精修参数	xf.rm.ClearParams(name)	仅清除指定名称，省略名称清除所有自定义精修参数。
+脚本	xf.endupdate	xf.EndUpdate()	检查更新后模型	xf.EndUpdate()	对当前原子表、坐标和晶胞进行一致性检查。
+脚本	xf.exptl.size	xf.exptl.Size()	读写晶体尺寸	xf.exptl.Size()	单位为 mm。赋值时按 0.3x0.2x0.1 格式输入三个正数。
+脚本	xf.exptl.radiation	xf.exptl.Radiation()	读写实验波长	xf.exptl.Radiation()	返回当前波长，传入数值可直接设置，单位为 Å。
+脚本	xf.exptl.temperature	xf.exptl.Temperature()	读写实验温度	xf.exptl.Temperature()	使用摄氏度。写入时同步调整 SHELX 温度与相应 CIF 元数据。
+脚本	xf.refinementinfo	xf.RefinementInfo()	查看精修统计量	xf.RefinementInfo()	可传入 r1、wr2 等属性名，直接提取指定精修指标。
+脚本	xf.getincludedfiles	xf.GetIncludedFiles()	列出项目原始文件	xf.GetIncludedFiles()	返回项目保留的模型、反射与附件文件名。
+脚本	xf.analysis.analyseueq	xf.analysis.AnalyseUeq()	分析等效位移	xf.analysis.AnalyseUeq()	按非氢原子统计 Ueq 均值、中位数，并列出超过两倍中位数的位点。
+脚本	xf.analysis.scale	xf.analysis.Scale()	读取衍射强度比例	xf.analysis.Scale()	从当前模型与可用反射的结构因子计算最优比例。
+脚本	xf.analysis.trim	xf.analysis.Trim()	收回对称扩展	xf.analysis.Trim()	恢复仅显示当前不对称单元的视图。
+脚本	xf.datacount	xf.DataCount()	读取 CIF 数据块数	xf.DataCount()	查询项目 CIF 中可用的数据块数量。单一结构会话返回 1。
+脚本	xf.dataname	xf.DataName(0)	按编号读取数据块名称	xf.DataName(0)	先导入含 data_ 块的 CIF。第一个块的编号为 0。
+脚本	xf.currentdata	xf.CurrentData()	查询或切换活动数据块	xf.CurrentData()	无参数读取当前编号。提供从 0 开始的序号时从原始 CIF 重新载入该块。
+脚本	cif	Cif(_cell_length_a)	读写 CIF 数据项	Cif(_cell_length_a)	提供标签读取数据。指定第二个值可修改项目的元数据。
+脚本	ins	Ins(WGHT)	查找 SHELX 指令的内容	Ins(WGHT)	以指令名查询当前模型写出的所有同名记录。
+脚本	file.getname	file.GetName(model.res)	提取文件名	file.GetName(model.res)	返回末段名称并去掉最后一个扩展名。
+脚本	file.getext	file.GetExt(model.res)	提取扩展名	file.GetExt(model.res)	读取文件名最后一个点之后的部分。
+脚本	file.getpath	file.GetPath(data/model.cif)	获取目录部分	file.GetPath(data/model.cif)	对给出的路径取父目录。
+脚本	file.changeext	file.ChangeExt(model.res,cif)	替换扩展名	file.ChangeExt(model.res,cif)	返回拼接后的新名称。可用作导出时的文件名。
+脚本	file.ospath	file.OSPath(data/model.cif)	转换本机路径	file.OSPath(data/model.cif)	将路径斜线转换为当前平台的目录分隔符。
+脚本	file.exists	file.Exists(Co110.hkl)	检查项目附件	file.Exists(Co110.hkl)	查询原始输入、目录或生成文件中是否有这个名称。
+脚本	title	Title()	读写结构标题	Title()	无参数时返回当前模型标题，可传入一个新标题。
+脚本	filename	FileName()	读取当前文件名	FileName()	返回打开的结构文件名，省略最后的扩展名。
+脚本	filefull	FileFull()	获取项目中的完整文件名	FileFull()	输出当前会话记录的输入文件名称，包含扩展名。
+脚本	filepath	FilePath()	读取文件的目录	FilePath()	返回当前项目记录的父目录。通过浏览器上传时使用项目内相对路径。
+脚本	fileext	FileExt()	读取当前文件的扩展名	FileExt()	返回结构文件最后一个点以后的类型标识。
+脚本	isfileloaded	IsFileLoaded()	检查结构是否已载入	IsFileLoaded()	结构标题或位点存在时返回 true。
+脚本	isfiletype	IsFileType(res)	判断结构文件类型	IsFileType(res)	按不区分大小写的扩展名判断当前文件类型。
+脚本	strdir	StrDir(data/model.res)	转换目录分隔符	StrDir(data/model.res)	将给定路径转换为本机使用的表示方式。
+脚本	hklsrc	HKLSrc()	查询衍射数据来源	HKLSrc()	返回当前参与计算的反射文件名称。
+脚本	crd	Crd(CO)	查询笛卡尔坐标	Crd(CO)	输入多个原子时取形心。单位为 Å，分数坐标用 CCrd。
+脚本	ccrd	CCrd(CO)	查询分数坐标	CCrd(CO)	输入多个原子时返回形心的分数坐标。
+脚本	sglist	SGList()	列出标准空间群符号	SGList()	返回参考设置下的空间群名称，可结合 sginfo 查看操作。
+脚本	haddcount	HAddCount()	预估可以补入的氢数	HAddCount()	在当前结构的临时副本上执行氢生成判断，返回新增氢数量。
+脚本	isvar	IsVar(probe)	检查脚本变量	IsVar(probe)	如果当前项目定义了相应变量则返回 true。
+脚本	unsetvar	UnsetVar(probe)	移除脚本变量	UnsetVar(probe)	删除按名称存入项目的变量，变量可用 setvar 定义。
+脚本	strcmp	StrCmp(A,B)	比较字符串顺序	StrCmp(A,B)	按字符串顺序返回 −1、0 或 1，0 表示相等。
+脚本	ostr.add	ostr.Add(FileName(),.cif)	拼接文本	ostr.Add(FileName(),.cif)	按输入顺序组合字符串。参数可以来自嵌套函数。
+脚本	ostr.like	ostr.Like(C12,C*)	按通配符匹配文本	ostr.Like(C12,C*)	忽略大小写。星号匹配任意长度文字，问号匹配单个字符。
+脚本	ostr.eq	ostr.Eq(A,A)	判断文字相等	ostr.Eq(A,A)	比较两个字符串，区分大小写。
+脚本	ostr.toupper	ostr.ToUpper(FileName())	将文本转成大写	ostr.ToUpper(FileName())	可嵌套其他函数。示例将当前文件名转成大写。
+脚本	ostr.tolower	ostr.ToLower(FileName())	将文本转成小写	ostr.ToLower(FileName())	可嵌套其他函数。示例将当前文件名转成小写。
+脚本	app.platform	app.Platform()	查询运行平台	app.Platform()	返回运行 Rust 核心的操作系统标识。
+脚本	app.isdebugbuild	app.IsDebugBuild()	查看构建模式	app.IsDebugBuild()	返回当前核心是否开启了调试断言。
+脚本	getcompilationinfo	GetCompilationInfo()	查看编译信息	GetCompilationInfo()	返回当前软件构建信息，便于记录复现环境。
+脚本	p4p	P4P(CELL)	查看 P4P 仪器记录	P4P(CELL)	需导入 P4P 文件。按仪器文件中的字段名读取原始记录。
+脚本	extractcell	ExtractCell()	查询原胞和约化晶胞	ExtractCell()	可指定项目中的结构文件。返回点阵、晶胞、标准不确定度与约化参数。
+脚本	hasgui	HasGUI()	检查图形界面	HasGUI()	返回当前会话是否连接交互式工作台，脚本可据此选择图形操作。
+文件	importmetadata	importmetadata	从项目中的 P4P 或 CIF 补充实验信息，-f 替换	importmetadata [附件名] [-f]	从附加的 P4P 或 CIF 填补空缺的实验元数据，-f 覆盖已有字段。		导入 实验信息
+反射	absences testabsences	absences P 21/c -s=3	回查消光例外、采集批次和原始行号	absences [空间群] [-s=3]	按阈值 I/σ 检查违反系统消光的反射，列出文件来源行号与批次。		消光 空间群 禁反射
+分析	tls	tls	刚体平移、摆动、耦合张量及键长改正，-a 写回预测位移，-frobenius 使用 Frobenius 范数	tls [位点…] [-a] [-frobenius]	对一组各向异性位点拟合刚体平移、摆动和耦合张量，给出键长改正。-a 采用预测位移。		刚体 位移 ADP 热运动	刚体分析
+晶体	degen	degen -all	特殊位置、等价位置数、坐标和位移参数自由度	degen [原子…] [-all]	默认列出特殊位置，加 -all 查看一般位置。SOF 乘数是位点多重性与一般位置多重性之比。		位点对称性 多重度 特殊点 简并 张量
+晶体	sainfo	SAInfo 21-- -21- --21	按螺旋轴、滑移面查询空间群	SAInfo [21-- -21- --21 41 31 -c- n-- …]	按 a、b、c 顺序用短横线标记方向，完全匹配优先显示。		消光 螺旋轴 滑移面 glide screw
+晶体	addse	AddSE -1 -e=0.10	检验并加入反演中心	AddSE -1 [-e=容差]	以 Å 为单位匹配晶胞内所有原子，合并等价位置，平均位移张量。		中心对称 子群 反演
+晶体	removese	RemoveSE(-1)	查询移除反演后的正旋转子群	RemoveSE(-1)	返回空间群短名，保留当前模型。		子群 去中心
+晶体	standardise standardize	standardise	将坐标和热张量变换到规范等价位置	standardise [d]	默认按分数坐标排序，d 采用距原点最近的等价点，更新跨晶胞的几何限制。		标准化 原点
+结构	delta	delta 0.40	调整共价键识别容差	delta [Å | auto]	成键上限为两个连接半径与容差之和。auto 根据是否含氢或金属自动选择。		断键 成键 键长
+结构	deltai	deltai 1.2	调整视图中氢键短接触容差	deltai [Å | auto]	以 H 和受体的共价半径之和为基准，可用 auto 恢复距离和角度筛选。		氢键 距离
+分析	env	Env(CO)	列出成键近邻	Env(原子名[,atoms])	按原子表顺序返回近邻，识别跨晶胞连接。加 atoms 排除差值峰。		配位环境 邻接
+精修	lsm	LSM()	读取或设置最小二乘方法	LSM([L.S. | CGLS])	切换方法时保留循环数和后续参数，SHELXL 读取写出的 INS。		算法 最小二乘 共轭梯度
+晶体	ssm	SSM()	查询模型记录的结构求解方法	SSM([默认值])	依次读取求解指令和实验元数据。		解结构 解法
+精修	wigl perturb	wigl 0.05 0.15 -seed=42	扰动坐标和 ADP，检查精修稳定性	wigl [位移 Å] [主值相对变化量] [-seed=整数] [原子…]	保留特殊位置和固定参数，骑乘氢跟随母原子。以相同种子重现同一扰动，可在精修后比较结构。写入 SHELX 文件用 addins WIGL。		随机 稳定性 位移
+分析	tolman	tolman -mpd=2.28 -chd=0.96	计算膦配体的 Tolman 锥角	tolman [P 原子] [-mpd=2.28] [-chd=0.96] [-part=1]	按三个取代基最外侧氢的半角之和乘以 2/3，给出决定锥角的氢及所在的周期副本。		锥角 配体 位阻 膦
+分析	vbur buried	vbur CO N11 N12	计算金属周围的埋藏体积与八分区占比	vbur 中心 [z轴原子] [xz平面原子] [-r=3.5] [-scale=1.17] [-n=80] [-h] [-metals] [-part=1]	默认统计 3.5 Å 球内非金属重原子范德华球的并集，按 1.17 倍半径积分。-h 包含氢，-metals 包含其他金属。		Vbur %Vbur 空间位阻 埋藏体积
+反射	hklbrush	hklbrush	筛查等价反射组中标准差偏大的记录	hklbrush [-r=2] [-f] [-a] [-rows=序号,序号]	至少四条的等价组内，保留 σ 最小的两条，标出 σ/σmin 超过阈值的其余记录。-f 合并 Friedel 对，-a 应用并可撤销。		HKL 异常值 筛查 误差 清洗
+反射	testhklf	testhklf	比较反射表、强度比例和指标变换	TestHKLF [附件 A] [附件 B] [-f] [-batch] [-raw]	省略参数时比较当前反射与同名原件。用 I/σ 初配，经整数指标一致性检查后比较重排的观测，-raw 保持原指标。		HKL 核对 衍射 相似度
+反射	hklimport	hklimport	导入反射表或转换自定义分列数据	HklImport 数据.txt fixed 4 4 4 8 8 新.hkl	也可用 separator , 或 separator tab，-skip=1 跳过表头，-batch 读取第六列。项目附件保留，输出用导出 HKL。		HKL 格式 分隔符 转换
+反射	testr	testr -n=8 -d=0.005	筛查部分重叠孪晶的二重旋转轴	TestR [-n=8] [-d=0.005] [-t=0.25] [-min=30] [-s]	遍历正、倒易晶格的低指数方向。-d 是 Å⁻¹ 容差，-t 是指数容差。按对称轨道分组验证，-s 仅按 σ 加权。		孪晶 HKLF5 非整格 双畴 部分重叠 BASF
+反射	partialtwin	partialtwin 0.2 0 1 0 1 0 0 0 0 -1	由选定的二重旋转关系生成 HKLF 5	partialtwin BASF 九个矩阵元素 [-d=0.005] [-t=0.25]	建议从 TestR 结果选取已验证的矩阵和分数，仅为容差内的反射添加负畴号重叠分量，使单独反射保持一行。		孪晶 分量 双畴
+分析	disorder splitcheck	disorder all	按热椭球长轴检查无序和差值峰	disorder [位点 / all]	用 0.36 至 1.16 Å 内、方向余弦绝对值 ≥ 0.84 的正差值峰复核长轴。只有 ADP 时仍显示主轴比、占位与 PART。		无序 诊断 分裂 占位 分组 热椭球 Q峰 检查无序 分析无序 无序检查	无序 诊断无序
+视图	proj	proj ortho	切换投影方式	proj pers / ortho	pers 用于透视投影，ortho 用于正交投影。		正交 透视
+文件	overlay	overlay	载入叠合结构	overlay	选择一个参考结构作为叠合层。用 match 做最小二乘拟合，用 ofiledel 移除。		叠加 比较 叠合
+文件	fcfcreate	fcfcreate 6 model.fcf -scale=auto -variance -cl	生成结构因子文件	FCFCreate [3/4/6] [文件.fcf] [-scale=模式] [-c]	指定 LIST 默认采用 SHELX 合并和 Henke 表，-variance 改用方差倒数，-cl 选用 Cromer–Liberman。3 输出振幅及复数分量，4 输出强度及权重，6 输出强度、振幅及相位。标度可选 auto、external、sigma、shelx、none。-c 转换已载入的 FCF。		相位 导出 强度 LIST 3 LIST 4 LIST 6 FCF转换
+文件	hklcreate	hklcreate	导出 HKL 反射表	HKLCreate [文件.hkl [波长 分辨率]]	省略参数导出当前反射。hklcreate sim.hkl 0.71073 0.8 由结构生成模拟强度，波长和最低 d 值均用 Å。模拟 σ 取 0.01 + 0.02 I。		导出 强度 反射 模拟HKL 模拟反射
+文件	table	table	导出结构数据表	table	导出项目的晶体学表格，用于继续编辑几何数据和结构参数。		表格 导出 几何
+结构	xyz	xyz 0.25 0.25 0.5 C21	设置绝对坐标	xyz x y z 位点 [-cart]	替换目标原子的坐标。默认输入分数坐标，-cart 改用 Å。		设置 坐标 移动
+结构	unit	unit	查询或指定晶胞组成	UNIT [数量…]	按 SFAC 的元素顺序给出每个晶胞中的原子数。省略参数可查看现有数据。		分子式 化学组成
+结构	sfac	sfac	查看或更新散射类型	SFAC [元素…]	列出元素和晶胞内数量。有参数时按给定元素更新散射类型表和组成。		散射因子 元素表
+精修	xf.rm.shareadp	xf.rm.ShareADP F11 F12 -s	从零角开始旋转共享 ADP	xf.rm.ShareADP A B [-s]	把 B 关联到 A 的笛卡尔 U，以三个零角为初值。-s 让相对尺度参与精修。可用 xf.rm.UpdateCR 修改初值。		旋转 ADP 尺度 方向
+精修	xf.rm.shareadp1	xf.rm.ShareADP1 F21 F22 F23	绕局部轴共享多个位点的 ADP	xf.rm.ShareADP1 A B C …	三个末端位点优先使用共同中心与其相邻原子形成的轴，其他情况使用拟合平面法向量。角度为 360° 除以位点数。		旋转 热参数
+精修	xf.rm.getcr	xf.rm.GetCR()	查看旋转共享的设置和编号	xf.rm.GetCR()	列出每个从属位点、来源和参数。三轴与单轴两类分别从 0 开始编号，card 对应精修指令序号。		旋转共享 约束 列表 参数
+精修	xf.rm.updatecr	xf.rm.UpdateCR(olex2.constraint.rotating_adp,0,1.1,10,20,30)	修改 ADP 尺度或旋转角	xf.rm.UpdateCR(类型,编号,参数…)	三轴 rotating_adp 依次填 U 正尺度和 X、Y、Z 角度。单轴可写 xf.rm.UpdateCR(rotated_adp,0,120)。角度单位为度，用 xf.rm.GetCR() 查编号。		旋转 ADP 更新 修改 约束 参数 角度
+视图	qual	qual high	调整绘制质量	qual low / medium / high	调整球体与曲面的细分精度，也可输入 1 至 4。		清晰度 精度
+视图	swapbg	swapbg	切换明暗背景	swapbg	在低饱和度浅灰和深色画布之间切换。		深色模式 背景
+视图	fitview	fitview	让结构适应窗口	fitview	按完整可见结构重新取景，快捷键为 Home。		适配 复位 居中
+视图	reset default	reset	恢复默认视图	reset	恢复默认视图、自动热椭球和原始堆积范围，清除当前选区。		复位 重置 颜色
+视图	load view	load view front	恢复命名视图	load view 名称	使用先前通过 save view 保存的视图名称，恢复显示参数。		视角 加载
+晶体	supercell	supercell 2 1 1	生成指定尺寸的超胞	supercell nₐ nᵦ n𝒸	按 a、b、c 三个方向的重复次数生成 P1 结构。示例沿 a 方向扩展为两倍。		超胞 扩胞
+晶体	inv	inv	反演当前结构	inv	对结构施加反演变换。使用绝对结构检验可比较两种取向。		手性 反演
+晶体	wrap	wrap	将坐标归入晶胞	wrap [位点…]	将指定或全部位点移回基本晶胞，同时调整跨晶胞的原子引用。		折回 平移
+晶体	fuse	fuse	收回对称副本	fuse	收回生成的对称副本并清空已选的图像，恢复独立位点视图。		收回 等价位置
+晶体	ofileswap	ofileswap 1	交换主结构和叠合层	ofileswap [序号]	在没有配套反射的项目中交换当前结构和指定参考结构。序号从 1 开始。		切换 参考模型
+晶体	adopt	adopt	采用选中的对称位置	adopt	先点选对称等价原子，将对应的分数坐标与热张量写回独立位点。		采用 对称像
+分析	envi	envi 3 CO	查看单个位点的局部环境	envi [半径] 中心 [-h]	只分析第一个中心。默认搜索 2.7 Å 内的非氢近邻，-h 包含氢。		金属 邻居 配位环境
+分析	coordination	coordination 3 CO	分析周期配位	coordination [半径] [中心…]	搜索跨晶胞的配位原子。没有指定原子或选区时使用金属中心。		配位数 过渡金属
+分析	rings	rings	列出闭环片段	rings [最大环大小] [-r=组成] [-g]	列出包含对称副本的闭环片段。用 rings -r=C6 -g 展开六元碳环，用 sel rings 6 选取所有六元环。		环 芳香 苯环
+分析	line	line CO N21	拟合最小二乘直线	line A B [C …]	通过所列位点拟合直线，显示轴向和各点到直线的距离。		轴 直线 拟合
+分析	cent pim	cent C13 C14 C15 C16	在形心创建标记位点	cent 位点…	在给定原子的等权形心添加一个峰高为零的 Q 位点，可用作后续测量标记。		几何中心 Q峰
+反射	hklappend appendhkl	hklappend -h=0	恢复被排除的观测	hklappend h k l / -h=值 / all	按指数恢复被 hklexclude 标记的记录。all 恢复全部。		恢复 反射
+视图	structure	structure	切换到实空间结构	structure	从倒易空间、密度或粉末图返回晶体结构。		返回 模型
+脚本	alias	alias fx fix xyz	定义命令别名	alias 短名 命令 [参数…]	后续使用短名时，追加的参数会传给原命令。示例定义后可用 fx C11。		简写 别名
+脚本	undef unalias	undef focusco	移除宏或别名	undef 名称	移除项目中这个名称的宏或别名。		删除 宏
+脚本	getvar	GetVar(probe,1.2)	读取项目变量	getvar 名称	读取 setvar 保存的值。使用 GetVar(名称,默认值) 可以在变量不存在时返回指定值。		变量
+脚本	echo	echo FileName() xf.au.GetAtomCount()	输出表达式的值	echo 表达式…	可混用文字与嵌套函数。示例返回当前结构的文件名与原子数。		输出 文本
+晶体	suggestsgandcontent	suggestsgandcontent	同时分析空间群与组成	suggestsgandcontent	联合查看空间群候选、晶胞组成和可用的 Wilson 分析结果。		晶胞内容 对称
+分析	calcvars	calcvars add D1 CO N21	保存与重算几何测量	calcvars [add 名称 对象… | save [名称] | show | -cif]	直接输入 calcvars 重算所有记录和标准不确定度。save 保留最近一次距离或角度。add D1 CO N21@2_555 支持对称像。show 重新标注。-cif 输出测量表。remove D1 删除记录。		几何变量 测量记录 标准不确定度 键角 距离 导出 重算	记录 CO 和 N21 的键长为 D1
+分析	measure	measure CO N21	按点选顺序测量	measure A B [C [D]]	两个位点测距离，三个位点测夹角，四个位点测扭转角。无参数时使用当前的点选顺序。		量角 二面角
+选择	mode measure	mode measure	连续点选测量	mode measure	逐个点选二至四个位点，自动显示距离、夹角或二面角。mode off 退出。		测量 量角
+选择	mode hadd	mode hadd	按母原子逐个补氢	mode hadd [类型]	依次点击需要补氢的母原子。mode off 退出。		补氢 自动加氢
+选择	mode part	mode part 1	点选设置 PART	mode part 编号	给接下来点击的原子设置指定的无序分组。mode off 退出。		无序
+选择	mode edit	mode edit	点选编辑位点	mode edit	点击目标位点，在编辑器中修改其属性。mode off 退出。		面板 属性
+选择	mode hide	mode hide	点击隐藏原子	mode hide	逐个点选要隐藏的位点。mode off 退出，show all 恢复显示。		隐藏
+选择	mode kill	mode kill	点击删除原子	mode kill	逐个点选要移除的位点。undo 撤销一次，mode off 退出。		移除
+选择	mode addbond	mode addbond	连续点选成键	mode addbond	每点满两个位点，加入一条连接。mode off 退出。		连键
+选择	mode delbond	mode delbond	连续点选断键	mode delbond	每点满两个位点，移除一条连接。mode off 退出。		断键
+选择	mode off	mode off	结束连续点选模式	mode off	退出连续命名、删除、测量或拆分，回到普通选择。		结束 退出 选择
+结构	mergefrag	mergefrag 1	并入叠合片段	mergefrag [序号] [-p=组号] [-o=占位] [-d]	将指定的叠合层作为新原子加入当前结构，保留其拟合位置和 ADP 方向。序号从 1 开始。		合并 片段 叠合
+结构	fitmove	fitmove 0.2 0 0 0 0 15 C13 C14 C15	平移或旋转一组位点	fitmove dx dy dz [rx ry rz] [位点…] [-s=原组比例]	平移用 Å。旋转向量的方向为转轴，长度为角度，单位为度。-s 按 1:1 拆分，-s=0.63 按 63% 和 37% 拆分，共用一个占位自由变量。		刚体 旋转 平移
+结构	fitgroup	fitgroup C13 C14 C15 -- C23 C24 C25	把选区对齐到指定锚点	fitgroup A B C -- X Y Z	先选中要移动的片段。用至少三对非共线锚点作刚体最小二乘拟合。左侧点来自选区，右侧可用 Q 峰。		对齐 锚点 定位
+文件	cifcheck pubcheck	cifcheck	核对 CIF 归档记录	cifcheck	查看尺寸、温度、仪器、原子参数与衍射数据情况，可直接补齐项目记录。		投稿 归档 检查 实验信息
+文件	deposit	deposit	制作本地投稿归档包	deposit [文件名.zip]	写入当前结构 CIF、SHELX 文件、归档检查与可编辑 Word 表格。可用时一并写入模型的结构因子。		投稿 保存 结构数据 归档
+文件	cifextract	cifextract	提取原始 CIF 的精修附件	cifextract [文件名.zip] [-from=原件] [-dn=块名]	按选定数据块从原始文件提取内嵌的 RES、HKL、FCF、FAB 和实验信息，打包为 ZIP。		解包 反射 导出 提取
+文件	cifmerge	cifmerge	合并 CIF 实验与出版数据	cifmerge [附件名] [-f] [-dn=块名] [-fields=字段1,字段2]	默认补充缺失值。-f 替换同名记录，-fields=exptl_* 选择字段。作者、引文等表格按整表导入。		补充元数据 数据块 作者
+文件	metacif	metacif	导出实验信息模板	metacif [文件名.cif]	单独保存晶体、设备、实验、论文及引文等记录，供其他结构复用。		仪器 附件 投稿
+文件	cif2doc	cif2doc	生成可编辑 Word 表格	cif2doc [文件名.docx]	从当前版本生成晶体数据、精修、坐标、位移参数和带标准不确定度的几何表。		报告 投稿 表格
+文件	cif2tab	cif2tab	将晶体数据表导出为 CSV	cif2tab [文件名.zip]	表格以 UTF-8 编码按表分开，包含对称操作编号。		报告 投稿 表格
+文件	xf.savesolution	xf.SaveSolution solved.res	保存解结构结果	xf.SaveSolution 文件名.res	将当前模型及精修指令写入 SHELX 结果文件。		导出 结构
+分析	ata	ata -1	检查元素指认	ata [-1 / 1] [位点…] [-e=C,N,O] [-geometry]	-1 预览，1 限用 SFAC 中的元素。分两组反射比较拟合变化。默认可在副本里拟合轻原子散射强度，-fast 使用当前坐标，-geometry 使用参考环境库。省略 -1 可直接采用候选并校正位移参数。	检查元素	元素误配 原子类型 元素识别 自动指认 修正类型	元素检查 元素误配
+分析	fata fata1	fata -1	用差值图和衍射数据检查元素	fata [-1] [位点…] [-e=C,N,O]	-1 预览。比较两组反射的拟合变化，核对差值峰和半径 0.5 Å 的球积分。勾选候选后更新元素、名称和热位移，保留坐标与占位。省略 -1 直接采用。	用差值图检查元素	差值傅里叶 Q峰 元素判断 原子类型
+分析	vata	vata	核对配位环境	vata [位点…]	列出位点的局部近邻和最接近的参考元素。有环境库时在库中搜索，否则与同一模型的其他位点比较。		环境参考 相似性 交叉验证
+分析	vss	VSS(false)	计算可识别环境的比例	VSS(true / false)	统计局部环境具有唯一近似元素指认的位点百分比。true 会按每非氢原子 18 Å³ 估计独立位点数上限。		结构验证 原子类型 比例
+结构	ata.lock	ata.lock CO	锁定元素类型	ata.lock [-u] [位点…]	锁定原子类型，检查时仍可看到候选。-u 解锁。可点选原子后直接输入 ata.lock。		保护元素 解锁
+文件	initata	initata .	初始化局部配位环境库	InitATA [附件文件名…]	新建项目环境库。用 . 提取当前结构的环境，也可给出一个或多个已导入的参考文件。		自动元素指认 参考结构
+文件	ata.digest	ata.digest .	向环境库添加参考位点	ata.digest [参考文件名…]	用 . 提取本模型的非氢近邻、键长和键角。可指定项目中的参考结构附件。相同记录自动合并。		环境库 学习 训练 参考结构
+文件	ata.clear	ata.clear	清空项目环境库	ata.clear	移除当前环境库内的参考位点。可用 undo 恢复。		清除参考
+文件	ata.save	ata.save elements.ata	导出环境库	ata.save 文件.ata	把配位环境导出为 JSON 格式的 .ata 文件，便于在其他项目复用。		保存环境库
+文件	ata.load	ata.load elements.ata	读取环境库	ata.load [文件.ata]	载入项目中的 .ata 附件。把 .ata 文件拖入工作台也能载入。		加载环境库
+分析	ata.enforceformula	ata.EnforceFormula(true)	限制候选元素	ata.EnforceFormula([true / false])	开启时只在当前 SFAC 中寻找候选元素。省略参数查看当前设置。		元素范围
+分析	ata.tolerance	ata.Tolerance(0.03,5.4)	设置局部环境匹配容差	ata.Tolerance([键长,键角])	用于比较近邻距离和配位角。单位分别为 Å 和 °。		容差 环境匹配
+分析	ata.baidelta	ata.BAIDelta(2)	限制候选的原子序数差	ata.BAIDelta([整数])	2 只试探原子序数相差不超过 2 的元素。-1 允许所有候选。		原子数 限制
+分析	ata.uratio	ata.URatio(1.5)	设置 Ueq 异常比值	ata.URatio([比值])	将位点 Ueq 与待检查的非氢位点中位数比较。比值或倒数超阈值时在表中提示。		热参数 异常
+精修	har nosphera2	har HF/def2-svp 4	Hirshfeld 原子精修	har [方法/基组] [轮数] [参数]	每轮用 PySCF 计算分子波函数，NoSpherA2 生成非球形散射表，再用 Rust 精修。也可用 har 文件.wfn 读附件，或 har iam 计算 Slater 独立原子表。		非球形精修 电荷密度 波函数 量子化学 分子轨道 非球散射 PySCF 计算氢原子位置 Hirshfeld原子精修	HAR 非球形精修 波函数
+精修	tsc	tsc	检查或切换散射因子表	tsc [文件名 / off / save 文件.tscb]	拖入 .tsc 或 .tscb 后，散射因子按原子和反射方向取值。输入 tsc off 停用，tsc save 输出散射表。		TSCB 非球形 结构因子 原子散射 表格 表散射因子	TSCB 散射表
+文件	cifcreate_4nosphera2	CifCreate_4NoSpherA2 input.cif	导出波函数计算用 CIF	CifCreate_4NoSpherA2 [文件.cif]	以各向异性张量的迹计算 Ueq，输出位点和对称信息，排除差值峰。		非球形 准备 HAR 输入 文件
+文件	xyzcluster_4nosphera2	XYZCluster_4NoSpherA2 12 cluster.xyz	导出晶体簇坐标	XYZCluster_4NoSpherA2 [半径] [原子…] [文件.xyz]	绕选中位点的占位加权中心扩展，保留与球体相交的不对称单元副本。默认半径 12 Å。		簇模型 量子化学 晶体簇 分子簇 半径
+精修	lst	Lst(R1)	查询精修日志中的单项结果	Lst(项目名 [, 日志文件名])	从活动 LST 读取 R1、R1all、wR2、S、Rint、max_shift/esd、peak、hole、flack 或 parson 等值。无记录的项显示 n/a。		精修记录 原始结果 日志 SHELXL
+精修	listing	listing	查看精修日志与异常反射	listing [文件名.lst]	载入同名日志或附加 LST 后查看每轮指标、残差密度、位移主值和偏差较大的反射。可点选反射查原始强度。		精修日志 收敛过程 精修过程 迭代记录	精修日志 日志 收敛
+脚本	crs	Crs(sg)	读取 CRS 文件指定的空间群	Crs(sg)	读取导入文件中的 SPGR 记录。CRS 还可携带晶胞、元素组成及 FACE 晶面记录。		晶面 晶形
+晶体	faces morph	faces -sym 1 0 0 1 0 1 0 1 0 0 1 0.6	绘制可旋转的晶形并测量各面	faces [h k l 距离 …] [-sym] [-save] [-mm=系数]	无参数时读取 CRS 的 FACE。-sym 按点群生成等价面。-save 记入项目。面距按原始单位显示，-mm=0.001 把微米换算为毫米。可用 -rays=1,0,0,0,1,0 计算指定传播方向的透射率。		晶貌 晶形 面角 晶面 吸收 transmission morphology
+晶体	faceangle	faceangle 1 0 0 0 1 0	测量两晶面法向夹角和晶面间距	faceangle h₁ k₁ l₁ h₂ k₂ l₂	用倒易基矢计算法向夹角、两平面的锐夹角及各自的 d 间距，单位为度和 Å。		晶面夹角 Miller 指数
+密度	voide	voide 0.5 0.25	按周期连通空隙积分电子密度	voide [探针半径 步长] [-diff | -fcf | -mask [轮数] | -grid | -ccp4-e] [-swept] [-shrink=半径]	默认在探针中心可达区域积分 Fo−Fc 图的正、负及净电子数。-swept 计入探针扫过的区域。-fcf 使用附加 FCF，-mask 试算掩膜（默认 10 轮），voide -grid 读取当前网格，已生成的掩膜沿用原区域。外部 CCP4 确认为 e/Å³ 时用 -ccp4-e。		溶剂电子数 SQUEEZE 孔道 空腔 电子计数
+密度	calcsolv	calcsolv 1.2 0.25	计算溶剂探针扫过的体积	calcsolv [探针半径 步长] [-shrink=回缩半径]	使用真实晶胞度量，向探针中心可达到的区域外扩。默认回缩半径与探针半径相同，0 表示只统计探针中心可达体积。各项长度均用 Å。		空隙 溶剂体积 溶剂可及
+密度	maskinfo	maskinfo	查看溶剂掩膜记录和客体归属	maskinfo	查看每个空隙的体积、中心和电子数。保留掩膜的生成方法与 ABIN 当前状态。可读入包含 smtbx 或 PLATON SQUEEZE 空隙表的 CIF。		溶剂掩膜 空隙电子数 客体
+密度	maskcontent	maskcontent 1 CH3CN	填写空隙中的客体归属	maskcontent 区域编号 内容	例如 maskcontent 1 CH3CN。使用 ? 清除。归属随项目、完整 CIF 和报告保存，衍射模型的组成由显式原子决定。		溶剂掩膜 空隙 乙腈 归属
+结构	push	push 1 0 0 C13	平移原子所在的完整片段	push Δx Δy Δz [原子…]	分量使用晶胞分数坐标，可输入 1/2 。给出一个位点即可移动整段相连结构，省略原子名时使用当前选区。整数平移同步更新相关 EQIV 引用。		分子 平移 片段 跨晶胞 移动
+脚本	lstvar	LstVar probe*	按名称筛选项目变量	LstVar [模式…]	返回变量名和值。* 匹配任意多个字符，? 匹配一个字符。留空查看全部。		宏 变量列表
+文件	lstfs	LstFS *.hkl *.res	查找项目中的文件	LstFS [模式…]	查找各目录的原始输入和生成文件。可用 *.cif 或 结果/*.res 筛选。点文件名下载，点右侧菜单打开、叠合或转换。		文件列表 附件 目录
+文件	dir	dir	浏览项目目录	dir [目录或模式]	显示目录中的文件和文件夹，根目录用 / 表示。支持通配符。		浏览文件 查看文件
+文件	convert	convert @ model.cif	保存当前模型或转换结构格式	convert 输入 输出	输入 @ 表示当前编辑后的模型，也可写项目中的文件名。目标扩展名指定格式，如 .cif、.mmcif、.res、.xyz。用 LstFS 找到生成的文件。		另存 转格式 导出结构 生成文件
+文件	copy	copy -d Co110.res reference.cif	识别并转换结构文件	copy [-d] 源文件 目标文件	按源文件扩展名识别，-d 从内容识别 CIF 或 SHELX。输出保留在项目文件中。如需完整复制字节，用 file.Copy。		格式转换 识别文件类型
+文件	fs.dump	fs.Dump Co110.hkl data.hkl	下载指定项目文件	fs.Dump 项目内路径 输出名	选择已有文件并下载。命令行按给出的路径写出，浏览器使用下载文件名。		导出附件
+脚本	fs.exists	fs.Exists(Co110.hkl)	检查项目文件是否存在	fs.Exists(路径)	匹配原始输入、目录或项目内生成的文件。		脚本 目录
+文件	fs.clear	fs.Clear *.xyz	清除匹配的生成文件	fs.Clear [模式]	按项目内路径匹配。留空清除全部生成文件，原始输入保留。可以撤销。		删除工作文件
+文件	file.copy	file.Copy(Co110.hkl,backup.hkl)	逐字节复制项目文件	file.Copy(源文件,目标文件)	可复制原始文件及工作副本。目标名必须尚未占用，文件名含空格或逗号时可加引号。		复制 备份
+文件	file.rename	file.Rename(work.cif,final.cif)	重命名或移动工作副本	file.Rename(源文件,新路径)	在项目内改变生成文件名。跨目录时先用 file.MkDir 创建目标目录。		改名 移动
+文件	file.delete	file.Delete(work.cif)	移除生成文件	file.Delete(文件名)	按名称移除工作副本，撤销可恢复。原始文件只读。		删除副本
+文件	file.mkdir	file.MkDir(results)	建立项目目录	file.MkDir(目录名)	在项目中创建存放导出文件的目录，随后可用 file.ChDir 切换。		新建文件夹
+文件	file.chdir	file.ChDir(/)	切换工作目录	file.ChDir(项目路径)	后续文件命令按此目录解析相对路径。.. 表示上一级，/ 是项目根目录。		当前路径 文件夹
+脚本	file.curdir	file.CurDir()	读取工作目录	file.CurDir()	以项目根目录为起点返回当前路径。		文件夹
+脚本	file.age	file.Age(Co110.hkl,time.DF())	读取文件时间	file.Age(文件名 [, 格式])	本机读取的源文件使用修改时间，上传数据使用入库时间。格式沿用 time.FormatDateTime。		修改日期
+脚本	file.absolutepath	file.AbsolutePath(model.cif,results)	拼接项目完整路径	file.AbsolutePath(路径 [, 基准目录])	将相对路径基于指定目录或工作目录展开，去掉 . 和 ..。		绝对路径
+脚本	file.relativepath	file.RelativePath(/model.cif,/results)	计算项目相对路径	file.RelativePath(路径 [, 基准目录])	返回从基准目录到指定位置的相对路径，基准默认为工作目录。		相对目录
+脚本	file.getdrive	file.GetDrive(C:/data/model.cif)	提取路径盘符	file.GetDrive(路径)	Windows 路径返回盘符，项目内路径返回根目录 /。		磁盘
+脚本	filedrive	FileDrive()	读取项目根目录	FileDrive([路径])	无参数返回项目根目录。也可从给定 Windows 路径提取盘符。		驱动器
+脚本	file.which	file.Which Co110.hkl	查找文件完整路径	file.Which 名称 [目录…] [-type=file或dir]	按当前目录、项目根目录和指定目录的顺序查找。可用 -current_dir=0 或 -base_dir=0 跳过相应位置。		查找附件
+脚本	file.listdirforgui	file.ListDirForGUI(/,*,fd)	生成可选择的目录清单	file.ListDirForGUI(目录,模式 [, f或d或fd])	返回以分号分隔的“名称<-路径”。f 指文件，d 指目录，fd 同时显示两者。		项目列表
+脚本	time.now	time.Now(yyyy.MM.dd hh:mm:ss)	读取当前时间	time.Now([格式])	无参数时返回 Unix 秒数。可用 yyyyMMdd-hhmmss 为导出的文件命名。		时间戳
+脚本	time.df	time.DF()	读取默认日期格式	time.DF()	返回 yyyy.MM.dd hh:mm:ss。大写 M 是月份，小写 m 是分钟。		时间格式
+脚本	time.formatdatetime	time.FormatDateTime(1704067200,time.DF())	把时间戳转成日期	time.FormatDateTime(秒数 [, 格式])	默认使用本地时区。格式可包含 yyyy MM dd hh mm ss，ddd 和 MMM 为英文星期与月份缩写。用 UTC:yyyy-MM-dd 指定世界时。		日期 时间
+精修	refparams	refparams	查看精修参数与不确定度	refparams	对照 OSF、强度比例、WGHT、FVAR、EXTI、SWAT 与孪晶畴分数。查看末步位移、标准不确定度和参数相关性。也可用 refstats -params。	查看精修参数	精修结果 比例因子 FVAR BASF 孪晶 权重 WGHT 标准差 参数相关性 不确定度 误差	精修参数表 精修比例因子
+精修	refcycles convergence	refcycles	查看精修收敛曲线	refcycles	运行精修并采用结果，或载入配套的 RES 和 LST。逐步查看 R1、wR2、GoF、最大位移及对应参数。标出权重变化，可导出 CSV。也可用 refstats -cycles。	查看收敛过程	收敛曲线 精修过程 逐轮精修 位移 参数 更新权重 迭代记录	收敛过程 逐轮精修 收敛曲线
+精修	refhistory	refhistory	对照历次精修与差值峰谷	refhistory [restore 版本号]	记录采用的模型、Rint、R1、wR2 和峰谷，区分反射或权重的变更。restore 取回该版模型和反射，支持撤销。	查看精修历史	精修趋势 比较精修结果 历史 曲线 峰谷 版本	精修历史 精修趋势
+精修	refstats refinementstats rint rmerge maxpeak minhole	refstats	查看精修指标、Rint 与差值峰谷	refstats [-calc] [-shells/-groups]	列出 R1、wR2、GoF、Rint、Rσ、Max peak、Min hole 和 RMS。-calc 按当前模型重算，-shells 查看分辨率分段和 CC½，-groups 按 Rint 分子贡献列出等价反射。	查看精修结果	最大残差峰 最深谷 差值密度 Rint Rmerge Rpim Rmeas CC1/2 分辨率统计 等价反射偏差 残余电子密度 Max peak Min hole 精修参数	查看精修结果 精修指标 精修结果
+结构	sponge.analyse sponge.analyze	sponge.analyse	查找晶体海绵中的 TPT 配体	sponge.analyse [-tol=倍率] [-nomap]	从 MX₂ 配位方向和晶体对称性求出三联吡啶基三嗪的三个锚点，列出已有和缺失的 C、N 位点。打开差值图后可按残余密度调整吡啶环转角。	分析晶体海绵	海绵 TPT 三嗪 ZnI2 配位 节点
+结构	sponge.preview	sponge.preview	叠合预测的配体与金属位点	sponge.preview [编号] [-nomap]	同时显示配体骨架和实际参与配位的对称等价金属。编号取自 sponge.analyse。	预览海绵骨架	晶体海绵 TPT 预览
+结构	sponge.clear	sponge.clear	关闭配体预览	sponge.clear	保留原有结构和叠合文件。	关闭配体预览	晶体海绵 TPT
+结构	sponge.fit_ligand	sponge.fit_ligand 1 -p	定位单个 TPT 配体	sponge.fit_ligand [编号或金属名…] [-p] [-h] [-r|-rc]	-p 仅预览。省略编号会优先选择有缺位的配体。-h 添加骑乘氢。全新配体可用 -r 添加 DFIX、DANG 和 FLAT，或用 -rc 设置四个 AFIX 66 刚体环。		晶体海绵 补全 拟合 配体
+结构	sponge.fit_ligands	sponge.fit_ligands -p	在配位网中查找并补全多个配体	sponge.fit_ligands [金属名…] [-p] [-idealize] [-h]	默认补充缺失位点。-idealize 同时将可移动的已有位点移至拟合位置。-nomap 可禁用密度评分。		晶体海绵 TPT
+结构	sponge.build_net	sponge.build_net	补全晶体海绵的 TPT 骨架	sponge.build_net [-p] [-h] [-r|-rc] [-tol=倍率]	每个配体含 18 个 C 和 6 个 N。默认保留已有位点，发生冲突时停止本次修改。用 undo 撤销整次操作。	补全海绵骨架	晶体海绵 建网 host framework TPT
+结构	sponge.test	sponge.test	检查金属配位方向和可用锚点	sponge.test [-tol=倍率]	倍率范围为 0.5–1.75，默认 1。核对方向偏差、环扭转与近接冲突后再建网。		晶体海绵 配位
+精修	sponge.fix_mu	sponge.fix_mu	固定晶体海绵的金属卤化物节点	sponge.fix_mu [原子…]	固定金属和卤素的自由坐标与 ADP。包括识别出的无序金属副位点。		晶体海绵 ZnI2 TPT
+精修	sponge.fix	sponge.fix	固定晶体海绵骨架	sponge.fix [原子…]	优先使用指定原子或选区，未选择时处理金属卤化物和 TPT 残基。		晶体海绵 固定
+精修	sponge.free	sponge.free	释放晶体海绵骨架	sponge.free [原子…]	释放骨架或选区的坐标、位移参数，保留共享的自由变量。		晶体海绵 释放
+结构	sponge.compaq	sponge.compaq	拼合晶体海绵中的相连片段	sponge.compaq	采用空间群操作和晶格平移拼合相邻骨架。		晶体海绵 组装
+精修	outliers fitresiduals	outliers 3	检查精修中偏差较大的反射	outliers [最小加权偏差] [-sigma] [-calc]	按 √w |Fo²−Fc²| 排序。输入非负数可设下限。-sigma 按 |Fo²−Fc²| / σ 排序，-calc 按当前模型重算。点击反射查看原始观测。	查看异常反射	离群反射 偏差 残差 逐反射 方差分析 拟合权重
+精修	@update	@update	按位点更新外部精修参数	@update [文件] [-xyz] [-preview]	按原子名和残基编号更新已有结构，保留当前限制、测量和反射。-xyz 只更新坐标，-preview 计算变化量。可选 RES、INS、CIF、JSON 或项目文件。	导入精修参数	回写 外部精修 更新坐标 结构同步
+精修	updatejson	UpdateJSON response.json	读入 Ariadne Pro 或 Studio 精修模型	UpdateJSON 文件.json [-xyz] [-preview]	核对晶胞、对称操作和元素后读取坐标、占位和位移。Ariadne Pro 的笛卡尔张量转换为 CIF Uij。保留当前反射与指令。		精修参数 接口 JSON 结果回写
+脚本	run	Run("sel CO N21 >> dist CO N21")	运行命令或一组宏	Run("命令 >> 命令") 或 run 文件.oxm [参数…]	双引号中可放多条命令。项目内的 .oxm 文件按脚本执行，多步修改共用一次撤销。		执行 运行命令 脚本
+脚本	process	Process("xf.au.GetAtomLabel(0)")	计算函数表达式	Process("函数(参数)")	执行项目表达式并返回函数值，可嵌入 ostr.Add、SetVar 等函数。		求值
+脚本	script	script	编写或运行命令脚本	script [项目路径 [参数…]]	无参数时打开编辑器，逐行预览并一次执行。每个参数可通过 $1、$2 等序号引用，# 和 // 开头的行会跳过。		宏 编辑器 批处理 自动化
+文件	user	User()	查看或切换项目工作目录	User([目录])	目录相对项目根目录解析。可先执行 file.MkDir(results)，再执行 User(results)。		当前工作目录 切换文件夹
+文件	@export	@export output.hkl	从原始 CIF 提取反射和配套文件	@export [目标.hkl] [-dn=块名] [-from=源文件]	从原始 CIF 数据块读取实测反射，恢复配套 RES、FAB 和 FCF。文件出现在项目文件窗口。		提取HKL 导出衍射文件
+文件	@close	@close	关闭当前项目	@close	打开关闭确认窗口。可同时保存本机存档，随后返回上一个项目。		关闭文件
+脚本	quit	quit	退出工作台	quit	先选择是否保存已打开的项目，确认后结束这次会话。		退出应用
+视图	refresh	refresh	刷新工作台	refresh	重新读取当前结构并刷新视图。		刷新显示
+脚本	flush	flush history	保存命令或输出日志	flush [history|output|profile] [项目文件名]	history 生成命令脚本，output 保存命令和结果，profile 保存计时表。		日志 导出命令 历史
+脚本	silent	silent off	控制一般命令的提示	silent [on|off]	开启静默模式后保留结果和错误，隐藏底部的普通命令通知。		静音
+脚本	lasterror	LastError()	读取上次命令报错	LastError()	返回最近一次事务失败时的错误，包含脚本行号和原因。		错误 日志
+脚本	loglevel	LogLevel(mf)	选择详细日志内容	LogLevel([m|f|mf|off])	m 记录宏步骤，f 记录函数步骤。可用 flush output 保存。		日志
+脚本	on	on inspect detailpair	为命名事件注册用户宏	on 事件 宏名	先用 macro 定义操作，同一事件可依次添加多个回调。用 callback 显式触发。		注册回调
+脚本	off	off inspect	取消事件回调	off 事件 [宏名]	省略宏名时移除这个事件下的所有注册。		删除回调
+脚本	callback	callback	列出或触发命名回调	callback [事件 参数…]	列出注册的事件，或把参数传入依次执行的用户宏。中途出错则撤销本组修改。		脚本 事件
+脚本	app.argcount	App.ArgCount()	读取启动文件数	App.ArgCount()	返回命令行指定的文件参数个数。		启动参数
+脚本	app.getarg	App.GetArg(0)	查看启动文件参数	App.GetArg(索引)	按从零开始的索引读取启动文件参数。		输入路径
+脚本	app.optcount	App.OptCount()	查看脚本选项数	App.OptCount()	计算当前项目保存的脚本选项数量。		选项
+脚本	app.getopt	App.GetOpt(0)	按索引读取脚本选项	App.GetOpt(索引)	按名称排序后从零开始读取，以 名称=值 返回。		设置
+脚本	app.optvalue	App.OptValue(cycles,12)	按名称读取脚本选项	App.OptValue(名称 [,默认值])	返回给定选项，未设置时采用第二个参数。		默认值
+脚本	app.setoption	App.SetOption(cycles,12)	保存项目脚本选项	App.SetOption(键,值)	也支持键=值写法。设置随 .ariadne 项目和历史保存。		配置
+脚本	app.saveoptions	App.SaveOptions()	导出脚本设置	App.SaveOptions()	在项目内保存当前脚本选项和回调设置的 JSON 副本。		设置
+脚本	app.profiling	App.Profiling(on)	启用命令计时	App.Profiling([on|off])	计时单位为微秒。用 ProfileData() 查看最近 2000 条记录。		性能 时间
+脚本	profiledata	ProfileData()	查看命令计时表	ProfileData()	返回命令和耗时微秒数。可用 flush profile 导出 TSV。		计时
+脚本	app.verbose	App.Verbose()	设置详细日志	App.Verbose([on|off])	详细日志会记录时间及启用的脚本层级。		日志
+脚本	app.autoflushlog	App.AutoFlushLog()	设置逐条刷新日志	App.AutoFlushLog([on|off])	启用后每次操作都立即写入会话日志缓冲区。		日志
+脚本	app.getlogname	App.GetLogName()	最近的日志文件	App.GetLogName()	返回 flush output 生成的日志路径。		日志
+脚本	basedir app.basedir	App.BaseDir()	应用程序目录	BaseDir()	查看 Rust 可执行文件所在目录。		程序路径
+脚本	datadir app.instancedir	DataDir()	工作台数据目录	DataDir()	查看本机工作台的用户数据目录。		本机存档 路径
+脚本	app.shareddir	App.SharedDir()	引擎目录	App.SharedDir()	查看可选计算引擎和关联运行时的安装目录。		路径
+脚本	app.configdir	App.ConfigDir()	配置目录	App.ConfigDir()	显示当前 config.json 所在目录。		配置文件
+脚本	app.isbasedirwritable	App.IsBaseDirWritable()	查看应用目录写权限	App.IsBaseDirWritable()	按文件系统的只读属性判断。		目录
+脚本	app.encode	App.Encode(Co110.res,model.z85,85)	把项目文件编码为 Base85	App.Encode(输入,输出,85)	采用 Z85 字符表和 Olex 文件尾数约定。原文件保持不变。		二进制 传输
+脚本	app.decode	App.Decode(model.z85,decoded.res,85)	解码 Base85 项目文件	App.Decode(输入,输出,85)	校验字符、尾数与块长度后输出二进制内容。		解码
+脚本	currentlanguageencoding	CurrentLanguageEncoding()	界面文字编码	CurrentLanguageEncoding()	返回当前界面的 UTF-8 编码。		语言
+脚本	iscurrentlanguage	IsCurrentLanguage(zh-CN)	判断界面语言	IsCurrentLanguage(语言)	多个语言名称用分号分隔。		简体中文
+脚本	translatephrase	TranslatePhrase(Refine)	查询界面术语	TranslatePhrase(英文术语)	返回常用单晶工作台术语的中文名称。可用 App.SetOption(lang.refine,精修) 自定义。		翻译
+脚本	isplugininstalled	IsPluginInstalled(rust)	检查引擎或插件是否就绪	IsPluginInstalled(引擎标识)	从当前运行时已就绪的引擎和自定义插件列表中按标识或名称查询。		引擎 可用性
+计算	do ariadne-do	do check	用 Ariadne Do 检查结构	do [check | review | report] [model | experiment] [deep]	对当前结构副本运行本机 Ariadne Do。do report 可下载离线 HTML、告警 CSV 与 VRF 回复。do xprep 查 Rint，do map 打开差值图，refine do 8 精修。	用 Do 检查结构	检查 验证 checkCIF 结构检查 孔隙 表格 geometry void table xprep 反射 do report 模型报告	Ariadne Do
+计算	do report	do report	生成 Ariadne Do 离线检查报告	do report [model | experiment] [scientific | current | archive]	生成 HTML、JSON、告警 CSV 和 VRF 答复文件。实验检查核对衍射数据和实验记录。	用 Do 生成报告	生成检查报告 VRF 告警 校验 checkCIF
+计算	do xprep	do xprep	用 Ariadne Do 计算合并统计	do xprep	统计 Rint、Rσ、Rmeas、Rpim、完整度、CC½ 和分辨率区间。	用 Do 检查反射	衍射 反射统计 合并 数据质量 XPREP
+计算	do map	do map	用 Ariadne Do 计算差值图	do map [difference | fo | fc | 2fo-fc | patterson] [all | observed]	查看 CCP4 密度图并定位峰谷。observed 采用 I > 2σ(I)。	用 Do 计算差值图	Fourier 傅里叶 差值密度 Max peak Min hole

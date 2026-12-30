@@ -1,0 +1,24 @@
+{
+  "id": "intensity-summary",
+  "title": "观测强度统计",
+  "program": "/usr/bin/python3",
+  "args": ["{plugin}/strength.py"],
+  "actions": ["strength"],
+  "schemas": {
+    "strength": {
+      "title": "强反射比例",
+      "description": "计算有效观测的 I/σ(I) 分布。HKLF 5 重叠组采用末行。",
+      "type": "object",
+      "properties": {
+        "cutoff": {
+          "title": "I/σ(I) 阈值",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000,
+          "default": 2
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

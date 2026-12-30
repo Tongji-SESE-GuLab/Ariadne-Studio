@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+# Keep fixed-column observations, sample models and upstream licences byte-for-byte.
+examples/** -text
+tests/data/** -text
+licenses/** -text
